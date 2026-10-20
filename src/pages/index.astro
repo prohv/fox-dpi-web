@@ -80,17 +80,46 @@ import '../styles/global.css';
           
           <!-- LEFT SIDE: Enormous Fox Mascot -->
           <div class="lg:col-span-5 xl:col-span-6 relative flex justify-center lg:justify-start z-20">
-            <div class="relative -ml-12 sm:-ml-24 lg:-ml-40 xl:-ml-52 -translate-x-3 sm:-translate-x-6 lg:-translate-x-8 translate-y-3 lg:translate-y-6 select-none">
+            <div class="relative group cursor-pointer -ml-12 sm:-ml-24 lg:-ml-40 xl:-ml-52 -translate-x-3 sm:-translate-x-6 lg:-translate-x-8 translate-y-3 lg:translate-y-6 select-none">
               
               <!-- Giant Soft Ambient Drop Shadow -->
               <div class="absolute inset-8 rounded-full bg-black/60 blur-3xl -z-10"></div>
               
-              <!-- Fox Logo Image (Gigantic, slightly tilted, bleeding off-screen to the left) -->
-              <img
-                src="/assets/fox-dpi-logo.png"
-                alt="FOX DPI 3D Mascot"
-                class="w-[360px] h-[360px] sm:w-[480px] sm:h-[480px] md:w-[580px] md:h-[580px] lg:w-[680px] lg:h-[680px] xl:w-[780px] xl:h-[780px] max-h-[82vh] object-contain drop-shadow-[0_45px_70px_rgba(0,0,0,0.75)] transform -rotate-[7deg] hover:-rotate-[5.5deg] transition-transform duration-700 ease-out"
-              />
+              <!-- Mascot Wrapper with synchronized tilt and clay blush overlay -->
+              <div class="relative w-[360px] h-[360px] sm:w-[480px] sm:h-[480px] md:w-[580px] md:h-[580px] lg:w-[680px] lg:h-[680px] xl:w-[780px] xl:h-[780px] max-h-[82vh] transform -rotate-[7deg] group-hover:-rotate-[5.5deg] transition-transform duration-700 ease-out">
+                
+                <!-- Fox Logo Image -->
+                <img
+                  src="/assets/fox-dpi-logo.png"
+                  alt="FOX DPI 3D Mascot"
+                  class="w-full h-full object-contain drop-shadow-[0_45px_70px_rgba(0,0,0,0.75)]"
+                />
+
+                <!-- Claymorphic Blush: Left Cheek -->
+                <div class="absolute left-[24.5%] top-[69%] -translate-x-1/2 -translate-y-1/2 pointer-events-none opacity-0 scale-75 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]">
+                  <!-- Soft Clay Bloom / Glow -->
+                  <div class="absolute -inset-2 bg-[#FF4F79]/25 blur-md rounded-full -z-10"></div>
+                  <!-- Three Clay Blush Lines -->
+                  <div class="flex items-center gap-1 sm:gap-1.5 transform -rotate-[20deg]">
+                    <div class="w-1 sm:w-1.5 md:w-2 h-4 sm:h-5 md:h-6 rounded-full bg-gradient-to-b from-[#FFA2B6] via-[#FF587A] to-[#E6395B] shadow-[0_2px_4px_rgba(230,57,91,0.45),inset_0_1.5px_1px_rgba(255,255,255,0.7),inset_0_-1.5px_2px_rgba(180,20,50,0.4)]"></div>
+                    <div class="w-1 sm:w-1.5 md:w-2 h-5 sm:h-7 md:h-8 rounded-full bg-gradient-to-b from-[#FFA2B6] via-[#FF587A] to-[#E6395B] shadow-[0_2px_4px_rgba(230,57,91,0.45),inset_0_1.5px_1px_rgba(255,255,255,0.7),inset_0_-1.5px_2px_rgba(180,20,50,0.4)]"></div>
+                    <div class="w-1 sm:w-1.5 md:w-2 h-4 sm:h-5 md:h-6 rounded-full bg-gradient-to-b from-[#FFA2B6] via-[#FF587A] to-[#E6395B] shadow-[0_2px_4px_rgba(230,57,91,0.45),inset_0_1.5px_1px_rgba(255,255,255,0.7),inset_0_-1.5px_2px_rgba(180,20,50,0.4)]"></div>
+                  </div>
+                </div>
+
+                <!-- Claymorphic Blush: Right Cheek -->
+                <div class="absolute right-[24.5%] top-[69%] translate-x-1/2 -translate-y-1/2 pointer-events-none opacity-0 scale-75 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300 delay-75 ease-[cubic-bezier(0.34,1.56,0.64,1)]">
+                  <!-- Soft Clay Bloom / Glow -->
+                  <div class="absolute -inset-2 bg-[#FF4F79]/25 blur-md rounded-full -z-10"></div>
+                  <!-- Three Clay Blush Lines -->
+                  <div class="flex items-center gap-1 sm:gap-1.5 transform rotate-[20deg]">
+                    <div class="w-1 sm:w-1.5 md:w-2 h-4 sm:h-5 md:h-6 rounded-full bg-gradient-to-b from-[#FFA2B6] via-[#FF587A] to-[#E6395B] shadow-[0_2px_4px_rgba(230,57,91,0.45),inset_0_1.5px_1px_rgba(255,255,255,0.7),inset_0_-1.5px_2px_rgba(180,20,50,0.4)]"></div>
+                    <div class="w-1 sm:w-1.5 md:w-2 h-5 sm:h-7 md:h-8 rounded-full bg-gradient-to-b from-[#FFA2B6] via-[#FF587A] to-[#E6395B] shadow-[0_2px_4px_rgba(230,57,91,0.45),inset_0_1.5px_1px_rgba(255,255,255,0.7),inset_0_-1.5px_2px_rgba(180,20,50,0.4)]"></div>
+                    <div class="w-1 sm:w-1.5 md:w-2 h-4 sm:h-5 md:h-6 rounded-full bg-gradient-to-b from-[#FFA2B6] via-[#FF587A] to-[#E6395B] shadow-[0_2px_4px_rgba(230,57,91,0.45),inset_0_1.5px_1px_rgba(255,255,255,0.7),inset_0_-1.5px_2px_rgba(180,20,50,0.4)]"></div>
+                  </div>
+                </div>
+
+              </div>
             </div>
           </div>
 
