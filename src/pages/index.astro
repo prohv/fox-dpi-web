@@ -208,6 +208,394 @@ import '../styles/global.css';
         </div>
       </section>
 
+      <!-- ================= SCROLL-LOCKED FEATURE SHOWCASE SECTION ================= -->
+      <section id="features" class="relative w-full h-screen min-h-[700px] flex flex-col justify-between py-8 lg:py-14 overflow-hidden select-none">
+        
+        <!-- Top Horizontal Title Switcher Row -->
+        <div class="w-full max-w-[1520px] mx-auto px-6 sm:px-12 flex items-center justify-center gap-12 sm:gap-20 select-none z-20">
+          <!-- Left Inactive Title (Faded) -->
+          <button
+            id="feat-prev-btn"
+            type="button"
+            class="hidden md:block text-2xl lg:text-4xl font-extrabold text-[#8F99AC]/25 hover:text-[#8F99AC]/50 transition-colors duration-300 tracking-tight whitespace-nowrap cursor-pointer text-right max-w-[280px] truncate"
+          >
+            Simulate Traffic
+          </button>
+
+          <!-- Center Active Title (Prominent White) -->
+          <h2
+            id="feat-active-title"
+            class="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight text-center whitespace-nowrap transition-all duration-500 ease-out"
+          >
+            Explore Universe
+          </h2>
+
+          <!-- Right Inactive Title (Faded) -->
+          <button
+            id="feat-next-btn"
+            type="button"
+            class="hidden md:block text-2xl lg:text-4xl font-extrabold text-[#8F99AC]/25 hover:text-[#8F99AC]/50 transition-colors duration-300 tracking-tight whitespace-nowrap cursor-pointer text-left max-w-[280px] truncate"
+          >
+            Meet Other Peers
+          </button>
+        </div>
+
+        <!-- Main 3-Column Feature Stage -->
+        <div class="w-full max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-20 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-4 items-center z-20 my-auto">
+          
+          <!-- LEFT COLUMN: Subhead, Description & Link -->
+          <div id="feat-left-col" class="lg:col-span-4 flex flex-col items-start transition-all duration-500 ease-out">
+            <h3 id="feat-left-title" class="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+              A World Without <br /> Limits
+            </h3>
+            <p id="feat-left-desc" class="text-[#8F99AC] text-[15px] leading-relaxed max-w-xs mt-3.5 font-normal">
+              Direct repair of aneurysm, pseudoaneurysm, or excision (partial or total) and graft insertion.
+            </p>
+            
+            <div class="mt-8 sm:mt-12 flex flex-col items-start">
+              <span id="feat-left-note" class="text-xs sm:text-[13px] text-[#7E889B] font-medium mb-1">
+                You can visit every planet in every galaxy
+              </span>
+              <a
+                href="#learn-more"
+                class="text-sm font-bold text-[#E85435] hover:text-[#FF6644] transition-colors inline-flex items-center gap-1 group"
+              >
+                Learn More
+                <span class="inline-block transition-transform duration-200 group-hover:translate-x-0.5">→</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- CENTER COLUMN: 3D Feature Graphic Stage -->
+          <div class="lg:col-span-4 flex items-center justify-center relative">
+            <div class="relative w-72 h-72 sm:w-88 sm:h-88 lg:w-96 lg:h-96 flex items-center justify-center select-none">
+              
+              <!-- Floating 4-Point Golden Star (From reference) -->
+              <div class="absolute -top-2 right-12 text-[#FFB649] text-2xl animate-pulse filter drop-shadow">
+                ✦
+              </div>
+
+              <!-- Main Center 3D Graphic Container -->
+              <div id="feat-center-img-wrap" class="relative transition-all duration-500 ease-out transform">
+                <img
+                  id="feat-center-img"
+                  src="/assets/internet.png"
+                  alt="Feature Showcase"
+                  class="w-64 h-64 sm:w-72 sm:h-72 object-contain drop-shadow-[0_30px_50px_rgba(0,0,0,0.6)]"
+                />
+                <!-- Small Secondary Planet / Bolt Accent (From reference base of tripod) -->
+                <div class="absolute -bottom-2 -left-4 w-16 h-16 pointer-events-none">
+                  <img
+                    src="/assets/fast-bolt.png"
+                    alt="Mini Accent"
+                    class="w-full h-full object-contain drop-shadow-md transform rotate-[25deg]"
+                  />
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: Subhead, Description & Explorers Avatars -->
+          <div id="feat-right-col" class="lg:col-span-4 flex flex-col items-start lg:items-end lg:text-left transition-all duration-500 ease-out">
+            <div class="flex flex-col items-start max-w-xs">
+              <h3 id="feat-right-title" class="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+                There Are More <br /> Than 200 Stars
+              </h3>
+              <p id="feat-right-desc" class="text-[#8F99AC] text-[15px] leading-relaxed mt-3.5 font-normal">
+                Direct repair of aneurysm, pseudoaneurysm, or excision (partial or total) and graft insertion.
+              </p>
+              
+              <div class="mt-8 sm:mt-12 flex flex-col items-start">
+                <span id="feat-right-note" class="text-xs sm:text-[13px] text-white font-bold mb-2.5">
+                  With 600 Explorers
+                </span>
+                
+                <!-- Overlapping User Avatars Row (Direct match to reference) -->
+                <div class="flex items-center -space-x-2">
+                  <div class="w-9 h-9 rounded-full bg-[#3B4152] border-2 border-[#1C1F28] flex items-center justify-center text-xs shadow-sm overflow-hidden font-bold">
+                    🧑‍🚀
+                  </div>
+                  <div class="w-9 h-9 rounded-full bg-[#4A3D58] border-2 border-[#1C1F28] flex items-center justify-center text-xs shadow-sm overflow-hidden font-bold">
+                    🤠
+                  </div>
+                  <div class="w-9 h-9 rounded-full bg-[#523E3A] border-2 border-[#1C1F28] flex items-center justify-center text-xs shadow-sm overflow-hidden font-bold">
+                    👩‍💻
+                  </div>
+                  <div class="w-9 h-9 rounded-full bg-[#334650] border-2 border-[#1C1F28] flex items-center justify-center text-xs shadow-sm overflow-hidden font-bold">
+                    👨‍🔬
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Bottom Pagination Indicators (Matches reference: active pill + gray pills) -->
+        <div class="flex items-center justify-center gap-2.5 z-20">
+          <button
+            data-slide="0"
+            class="feat-dot w-6 h-1 rounded-full bg-white/20 hover:bg-white/40 transition-all duration-300"
+            aria-label="Slide 1"
+          ></button>
+          <button
+            data-slide="1"
+            class="feat-dot w-8 h-1 rounded-full bg-[#E85435] transition-all duration-300"
+            aria-label="Slide 2"
+          ></button>
+          <button
+            data-slide="2"
+            class="feat-dot w-6 h-1 rounded-full bg-white/20 hover:bg-white/40 transition-all duration-300"
+            aria-label="Slide 3"
+          ></button>
+          <button
+            data-slide="3"
+            class="feat-dot w-6 h-1 rounded-full bg-white/20 hover:bg-white/40 transition-all duration-300"
+            aria-label="Slide 4"
+          ></button>
+        </div>
+
+      </section>
+
+      <!-- ================= NEXT SECTION PLACEHOLDER ================= -->
+      <section class="w-full max-w-[1440px] mx-auto px-6 sm:px-12 py-32 border-t border-white/5 flex flex-col items-center text-center">
+        <span class="text-xs font-bold text-fox-amber tracking-widest uppercase mb-3">
+          Next Section
+        </span>
+        <h3 class="text-3xl sm:text-4xl font-extrabold text-white">
+          Dual Bento Feature Highlights
+        </h3>
+        <p class="text-[#8F99AC] text-sm sm:text-base mt-3 max-w-lg leading-relaxed">
+          You have completed all feature slides. Page scroll lock releases here naturally to let you browse the rest of the site.
+        </p>
+      </section>
+
+      <!-- Client-side Scroll Lock & Feature Switcher Controller -->
+      <script>
+        const featuresData = [
+          {
+            topPrev: 'Kernel Driver',
+            topActive: 'Simulate Traffic',
+            topNext: 'Explore Universe',
+            leftTitle: 'A Tunnel Without <br /> Boundaries',
+            leftDesc: 'Direct socket-level injection bypasses ISP packet filters seamlessly without CPU bottlenecks.',
+            leftNote: 'Browse every restricted protocol and domain',
+            centerImg: '/assets/fox-dpi-logo.png',
+            rightTitle: 'Over 10,000 <br /> Verified Routes',
+            rightDesc: 'Scramble TLS Client Hello fingerprints without breaking web handshakes or triggering detection.',
+            rightNote: 'With 1,400+ Relays',
+          },
+          {
+            topPrev: 'Simulate Traffic',
+            topActive: 'Explore Universe',
+            topNext: 'Meet Other Peers',
+            leftTitle: 'A World Without <br /> Limits',
+            leftDesc: 'Direct repair of aneurysm, pseudoaneurysm, or excision (partial or total) and graft insertion.',
+            leftNote: 'You can visit every planet in every galaxy',
+            centerImg: '/assets/internet.png',
+            rightTitle: 'There Are More <br /> Than 200 Stars',
+            rightDesc: 'Direct repair of aneurysm, pseudoaneurysm, or excision (partial or total) and graft insertion.',
+            rightNote: 'With 600 Explorers',
+          },
+          {
+            topPrev: 'Explore Universe',
+            topActive: 'Meet Other Peers',
+            topNext: 'Kernel Bypass Mode',
+            leftTitle: 'Ultra-Fast <br /> Packet Slicing',
+            leftDesc: 'Split and rearrange TCP handshake frames to evade deep packet inspection filters automatically.',
+            leftNote: 'Connect securely across decentralized nodes',
+            centerImg: '/assets/fast-bolt.png',
+            rightTitle: 'Zero Latency <br /> Overhead Added',
+            rightDesc: 'High-speed eBPF driver layer processes network flows with zero degradation to bandwidth.',
+            rightNote: 'With 3,800+ Nodes',
+          },
+          {
+            topPrev: 'Meet Other Peers',
+            topActive: 'Kernel Bypass Mode',
+            topNext: 'Simulate Traffic',
+            leftTitle: 'Complete Privacy <br /> Shielded Core',
+            leftDesc: 'Zero-log encryption envelope guarantees total anonymity across public networks and cellular ISPs.',
+            leftNote: 'Autonomous stealth mode enabled',
+            centerImg: '/assets/fox-dpi-logo.png',
+            rightTitle: 'Real-Time Dynamic <br /> Traffic Tumbler',
+            rightDesc: 'Continuously mutates packet patterns to confuse behavioral AI firewalls and rate limiters.',
+            rightNote: 'With 10,000+ Streams',
+          },
+        ];
+
+        let currentIndex = 0; // Starts from first feature
+        const totalSlides = featuresData.length;
+        let isTransitioning = false;
+        const COOLDOWN_MS = 550;
+
+        const activeTitleEl = document.getElementById('feat-active-title');
+        const prevBtn = document.getElementById('feat-prev-btn');
+        const nextBtn = document.getElementById('feat-next-btn');
+
+        const leftTitleEl = document.getElementById('feat-left-title');
+        const leftDescEl = document.getElementById('feat-left-desc');
+        const leftNoteEl = document.getElementById('feat-left-note');
+
+        const rightTitleEl = document.getElementById('feat-right-title');
+        const rightDescEl = document.getElementById('feat-right-desc');
+        const rightNoteEl = document.getElementById('feat-right-note');
+
+        const centerImgEl = document.getElementById('feat-center-img') as HTMLImageElement;
+        const centerImgWrap = document.getElementById('feat-center-img-wrap');
+        const dots = document.querySelectorAll('.feat-dot');
+        const featureSection = document.getElementById('features');
+
+        function updateFeatureSlide(index: number) {
+          if (index < 0 || index >= totalSlides) return;
+          currentIndex = index;
+          const data = featuresData[index];
+
+          if (activeTitleEl) {
+            activeTitleEl.style.opacity = '0';
+            activeTitleEl.style.transform = 'translateY(-6px)';
+          }
+          if (centerImgWrap) {
+            centerImgWrap.style.opacity = '0';
+            centerImgWrap.style.transform = 'scale(0.92)';
+          }
+
+          setTimeout(() => {
+            if (activeTitleEl) {
+              activeTitleEl.innerHTML = data.topActive;
+              activeTitleEl.style.opacity = '1';
+              activeTitleEl.style.transform = 'translateY(0)';
+            }
+            if (prevBtn) prevBtn.textContent = data.topPrev;
+            if (nextBtn) nextBtn.textContent = data.topNext;
+
+            if (leftTitleEl) leftTitleEl.innerHTML = data.leftTitle;
+            if (leftDescEl) leftDescEl.textContent = data.leftDesc;
+            if (leftNoteEl) leftNoteEl.textContent = data.leftNote;
+
+            if (rightTitleEl) rightTitleEl.innerHTML = data.rightTitle;
+            if (rightDescEl) rightDescEl.textContent = data.rightDesc;
+            if (rightNoteEl) rightNoteEl.textContent = data.rightNote;
+
+            if (centerImgEl) centerImgEl.src = data.centerImg;
+            if (centerImgWrap) {
+              centerImgWrap.style.opacity = '1';
+              centerImgWrap.style.transform = 'scale(1)';
+            }
+
+            // Update pagination dots
+            dots.forEach((dot, dotIdx) => {
+              if (dotIdx === index) {
+                dot.className = 'feat-dot w-8 h-1 rounded-full bg-[#E85435] transition-all duration-300';
+              } else {
+                dot.className = 'feat-dot w-6 h-1 rounded-full bg-white/20 hover:bg-white/40 transition-all duration-300';
+              }
+            });
+          }, 180);
+        }
+
+        // Initialize first slide
+        updateFeatureSlide(0);
+
+        // Click listeners on Prev / Next titles
+        if (prevBtn) {
+          prevBtn.addEventListener('click', () => {
+            const nextIdx = (currentIndex - 1 + totalSlides) % totalSlides;
+            updateFeatureSlide(nextIdx);
+          });
+        }
+        if (nextBtn) {
+          nextBtn.addEventListener('click', () => {
+            const nextIdx = (currentIndex + 1) % totalSlides;
+            updateFeatureSlide(nextIdx);
+          });
+        }
+
+        // Click listeners on dots
+        dots.forEach((dot, idx) => {
+          dot.addEventListener('click', () => {
+            updateFeatureSlide(idx);
+          });
+        });
+
+        // ================= WHEEL SCROLL LOCK CONTROLLER =================
+        function handleWheelLock(e: WheelEvent) {
+          if (!featureSection) return;
+          const rect = featureSection.getBoundingClientRect();
+
+          // Check if the features section is currently taking up the viewport
+          const isInSectionView = rect.top <= 60 && rect.bottom >= window.innerHeight - 60;
+
+          if (!isInSectionView) return;
+
+          const isScrollingDown = e.deltaY > 0;
+          const isScrollingUp = e.deltaY < 0;
+
+          // If scrolling down and NOT at last slide: Lock scroll and advance
+          if (isScrollingDown && currentIndex < totalSlides - 1) {
+            e.preventDefault();
+            if (!isTransitioning) {
+              isTransitioning = true;
+              updateFeatureSlide(currentIndex + 1);
+              setTimeout(() => {
+                isTransitioning = false;
+              }, COOLDOWN_MS);
+            }
+          }
+          // If scrolling up and NOT at first slide: Lock scroll and retreat
+          else if (isScrollingUp && currentIndex > 0) {
+            e.preventDefault();
+            if (!isTransitioning) {
+              isTransitioning = true;
+              updateFeatureSlide(currentIndex - 1);
+              setTimeout(() => {
+                isTransitioning = false;
+              }, COOLDOWN_MS);
+            }
+          }
+          // If on last slide and scrolling down -> Page naturally scrolls to next section!
+          // If on first slide and scrolling up -> Page naturally scrolls to hero section!
+        }
+
+        window.addEventListener('wheel', handleWheelLock, { passive: false });
+
+        // Touch event handling for mobile devices
+        let touchStartY = 0;
+        window.addEventListener('touchstart', (e) => {
+          touchStartY = e.touches[0].clientY;
+        }, { passive: true });
+
+        window.addEventListener('touchmove', (e) => {
+          if (!featureSection) return;
+          const rect = featureSection.getBoundingClientRect();
+          const isInSectionView = rect.top <= 60 && rect.bottom >= window.innerHeight - 60;
+          if (!isInSectionView) return;
+
+          const touchCurrentY = e.touches[0].clientY;
+          const deltaY = touchStartY - touchCurrentY;
+
+          if (Math.abs(deltaY) > 40) {
+            if (deltaY > 0 && currentIndex < totalSlides - 1) {
+              e.preventDefault();
+              if (!isTransitioning) {
+                isTransitioning = true;
+                updateFeatureSlide(currentIndex + 1);
+                touchStartY = touchCurrentY;
+                setTimeout(() => { isTransitioning = false; }, COOLDOWN_MS);
+              }
+            } else if (deltaY < 0 && currentIndex > 0) {
+              e.preventDefault();
+              if (!isTransitioning) {
+                isTransitioning = true;
+                updateFeatureSlide(currentIndex - 1);
+                touchStartY = touchCurrentY;
+                setTimeout(() => { isTransitioning = false; }, COOLDOWN_MS);
+              }
+            }
+          }
+        }, { passive: false });
+      </script>
+
     </div>
   </body>
 </html>
