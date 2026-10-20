@@ -9,56 +9,168 @@ import '../styles/global.css';
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/png" href="/assets/fox-dpi-logo.png" />
     <meta name="generator" content={Astro.generator} />
-    <title>FOX DPI — Outfox Throttling. Inspect Nothing. Free Everything.</title>
-    <!-- Google Fonts -->
+    <title>FOX DPI — Join the Amazing Fox DPI World</title>
+    <!-- Google Fonts: Plus Jakarta Sans for bold geometric titles -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap"
       rel="stylesheet"
     />
   </head>
-  <body class="bg-slate-canvas text-white min-h-screen flex flex-col items-center justify-center p-6 selection:bg-fox-orange selection:text-white">
-    <main class="max-w-2xl text-center flex flex-col items-center gap-6">
-      <div class="relative group">
-        <div class="absolute -inset-4 bg-gradient-to-r from-fox-orange via-beam-cyan to-beam-lavender rounded-full blur-xl opacity-30 group-hover:opacity-50 transition duration-500"></div>
-        <img
-          src="/assets/fox-dpi-logo.png"
-          alt="FOX DPI Mascot"
-          class="relative w-36 h-36 object-contain drop-shadow-2xl transition transform group-hover:scale-105 duration-300"
-        />
-      </div>
+  <body class="bg-[#1C1F28] text-white min-h-screen overflow-x-hidden selection:bg-fox-orange selection:text-white antialiased">
+    
+    <!-- Top Level Full-Width Frame -->
+    <div class="relative w-full min-h-screen flex flex-col justify-between overflow-hidden">
 
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-surface border border-white/10 text-xs font-semibold text-fox-amber tracking-wide">
-        <span class="w-2 h-2 rounded-full bg-beam-cyan animate-pulse"></span>
-        ASTRO 5 + TAILWIND CSS SETUP READY
-      </div>
-
-      <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight text-white leading-tight">
-        Outfox Throttling. <br />
-        <span class="text-transparent bg-clip-text bg-gradient-to-r from-fox-orange to-fox-amber">
-          Browse Unbound.
-        </span>
-      </h1>
-
-      <p class="text-slate-400 text-base md:text-lg max-w-lg leading-relaxed">
-        Next-generation Deep Packet Inspection bypass & traffic freedom tool. Tactile claymorphic dark design powered by Astro.
-      </p>
-
-      <div class="flex items-center gap-4 mt-2">
-        <a
-          href="#"
-          class="px-6 py-3 rounded-xl bg-fox-orange hover:bg-fox-amber text-white font-bold text-sm shadow-glow-orange transition duration-200"
-        >
-          Get Started
+      <!-- ================= NAVIGATION BAR ================= -->
+      <header class="w-full max-w-[1520px] mx-auto px-6 sm:px-12 lg:px-20 pt-5 pb-2 flex items-center justify-between z-30">
+        <!-- Brand Logo & Title -->
+        <a href="/" class="flex items-center gap-3.5 group">
+          <img
+            src="/assets/fox-dpi-logo.png"
+            alt="FOX DPI Logo"
+            class="w-9 h-9 object-contain drop-shadow transition-transform duration-300 group-hover:scale-105"
+          />
+          <span class="font-extrabold text-2xl tracking-tight text-white">
+            Galactia
+          </span>
         </a>
-        <a
-          href="#"
-          class="px-6 py-3 rounded-xl bg-slate-card hover:bg-slate-hover border border-white/10 text-slate-300 font-semibold text-sm transition duration-200"
-        >
-          View Documentation
-        </a>
-      </div>
-    </main>
+
+        <!-- Centered Navigation Links -->
+        <nav class="hidden md:flex items-center gap-10">
+          <a href="#programs" class="text-sm font-semibold text-[#8F99AC] hover:text-white transition-colors duration-200">
+            Programs
+          </a>
+          <a href="#about" class="text-sm font-semibold text-[#8F99AC] hover:text-white transition-colors duration-200">
+            About Us
+          </a>
+          <a href="#pricing" class="text-sm font-semibold text-[#8F99AC] hover:text-white transition-colors duration-200">
+            Pricing
+          </a>
+          <a href="#contact" class="text-sm font-semibold text-[#8F99AC] hover:text-white transition-colors duration-200">
+            Contact
+          </a>
+        </nav>
+
+        <!-- Right Header Action -->
+        <div>
+          <a
+            href="#get-started"
+            class="inline-block bg-[#E85435] hover:bg-[#FF6644] active:bg-[#D64426] text-white text-sm font-bold px-7 py-2.5 rounded-lg shadow-sm transition-all duration-200 hover:-translate-y-0.5"
+          >
+            Get Started
+          </a>
+        </div>
+      </header>
+
+      <!-- ================= HERO SECTION ================= -->
+      <section class="relative w-full flex-1 flex items-center pt-3 lg:pt-6 pb-6 lg:pb-10">
+        
+        <!-- Far-Right Bleed Planet (Matches screenshot cropped spherical element) -->
+        <div class="hidden xl:block absolute right-0 top-1/2 translate-x-1/3 -translate-y-12 pointer-events-none select-none z-10">
+          <div class="w-72 h-72 rounded-full bg-gradient-to-br from-[#A0457A] via-[#5C2B6A] to-[#E59835] shadow-[inset_-25px_-25px_50px_rgba(0,0,0,0.6)] opacity-90 blur-[0.3px]"></div>
+        </div>
+
+        <div class="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-0 items-center">
+          
+          <!-- LEFT SIDE: Enormous Fox Mascot -->
+          <div class="lg:col-span-5 xl:col-span-6 relative flex justify-center lg:justify-start z-20">
+            <div class="relative -ml-12 sm:-ml-24 lg:-ml-40 xl:-ml-52 -translate-x-3 sm:-translate-x-6 lg:-translate-x-8 translate-y-3 lg:translate-y-6 select-none">
+              
+              <!-- Giant Soft Ambient Drop Shadow -->
+              <div class="absolute inset-8 rounded-full bg-black/60 blur-3xl -z-10"></div>
+              
+              <!-- Fox Logo Image (Gigantic, slightly tilted, bleeding off-screen to the left) -->
+              <img
+                src="/assets/fox-dpi-logo.png"
+                alt="FOX DPI 3D Mascot"
+                class="w-[360px] h-[360px] sm:w-[480px] sm:h-[480px] md:w-[580px] md:h-[580px] lg:w-[680px] lg:h-[680px] xl:w-[780px] xl:h-[780px] max-h-[82vh] object-contain drop-shadow-[0_45px_70px_rgba(0,0,0,0.75)] transform -rotate-[7deg] hover:-rotate-[4deg] transition-transform duration-700 ease-out"
+              />
+            </div>
+          </div>
+
+          <!-- RIGHT SIDE: Headline, Paragraph, Actions & Metrics (Moved slightly left as requested) -->
+          <div class="lg:col-span-7 xl:col-span-6 z-20 flex flex-col items-start lg:-ml-6 xl:-ml-10 pr-4 sm:pr-8">
+            
+            <!-- Top Floating Meteor Placeholder -->
+            <div class="mb-3 flex items-center gap-2">
+              <span class="text-3xl filter drop-shadow">☄️</span>
+            </div>
+
+            <!-- Big Bold Main Headline -->
+            <h1 class="text-5xl sm:text-6xl md:text-7xl xl:text-[84px] font-black tracking-[-0.035em] text-white leading-[1.04]">
+              Join the amazing <br />
+              galaxy world
+            </h1>
+
+            <!-- Descriptive Subtitle Paragraph -->
+            <p class="text-[#8F99AC] text-base sm:text-lg lg:text-[18px] max-w-xl leading-[1.55] mt-4 font-normal">
+              Open repair of infrarenal aortic aneurysm or dissection, plus repair of associated arterial trauma.
+            </p>
+
+            <!-- Dual Action Buttons -->
+            <div class="flex flex-wrap items-center gap-4 mt-7">
+              <!-- Primary Action: Learn More -->
+              <a
+                href="#learn-more"
+                class="bg-[#E85435] hover:bg-[#FF6644] active:bg-[#D64426] text-white font-bold text-base px-8 py-3.5 rounded-xl shadow-md transition-all duration-200 hover:-translate-y-0.5"
+              >
+                Learn More
+              </a>
+
+              <!-- Secondary Action: Watch Video -->
+              <a
+                href="#watch-video"
+                class="bg-[#242834] hover:bg-[#2C3242] border border-[#373E50] text-white font-semibold text-base px-8 py-3.5 rounded-xl transition-all duration-200 hover:-translate-y-0.5"
+              >
+                Watch Video
+              </a>
+            </div>
+
+            <!-- Live Metrics / Social Proof Counters -->
+            <div class="flex items-center gap-7 mt-8 pt-1">
+              
+              <!-- Metric 1: Online Users -->
+              <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-full bg-[#272B38] border border-white/10 flex items-center justify-center text-sm shadow-inner overflow-hidden">
+                  <span class="text-base">🧑‍🚀</span>
+                </div>
+                <div>
+                  <div class="text-[19px] font-extrabold text-white tracking-tight leading-none">
+                    6,013
+                  </div>
+                  <div class="text-[12px] font-medium text-[#7E889B] mt-1">
+                    Online Users
+                  </div>
+                </div>
+              </div>
+
+              <!-- Vertical Divider Line -->
+              <div class="h-8 w-[1px] bg-[#2E3545]"></div>
+
+              <!-- Metric 2: Downloads -->
+              <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-full bg-[#272B38] border border-white/10 flex items-center justify-center text-sm shadow-inner overflow-hidden">
+                  <span class="text-sm">✦</span>
+                </div>
+                <div>
+                  <div class="text-[19px] font-extrabold text-white tracking-tight leading-none">
+                    6,713
+                  </div>
+                  <div class="text-[12px] font-medium text-[#7E889B] mt-1">
+                    Downloads
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+    </div>
   </body>
 </html>

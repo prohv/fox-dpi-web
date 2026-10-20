@@ -12,14 +12,11 @@ export default {
           cocoa: '#4E332B',
         },
         slate: {
-          canvas: '#12151B',
-          surface: '#161922',
-          card: '#1E2330',
-          hover: '#252B3A',
-        },
-        beam: {
-          cyan: '#2CD4D9',
-          lavender: '#A07CFE',
+          canvas: '#1B1E26',
+          surface: '#212530',
+          card: '#252936',
+          hover: '#2E3444',
+          border: 'rgba(255, 255, 255, 0.08)',
         },
       },
       fontFamily: {
@@ -27,8 +24,6 @@ export default {
         mono: ['"JetBrains Mono"', 'Fira Code', 'monospace'],
       },
       boxShadow: {
-        'glow-orange': '0 8px 25px rgba(255, 125, 59, 0.35)',
-        'glow-cyan': '0 8px 25px rgba(44, 212, 217, 0.35)',
         'card-dark': '0 20px 40px rgba(0, 0, 0, 0.35)',
       },
     },
