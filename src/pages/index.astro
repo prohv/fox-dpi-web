@@ -17,6 +17,22 @@ import '../styles/global.css';
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap"
       rel="stylesheet"
     />
+    <style>
+      .fox-blush {
+        opacity: 0;
+        transition: opacity 0.35s ease-out;
+      }
+      .fox-blush-left {
+        transform: translate(-50%, -50%);
+      }
+      .fox-blush-right {
+        transform: translate(50%, -50%);
+      }
+      .fox-blush-left.is-blushing,
+      .fox-blush-right.is-blushing {
+        opacity: 1 !important;
+      }
+    </style>
   </head>
   <body class="bg-[#1C1F28] text-white min-h-screen overflow-x-hidden selection:bg-fox-orange selection:text-white antialiased">
     
@@ -86,17 +102,21 @@ import '../styles/global.css';
               <div class="absolute inset-8 rounded-full bg-black/60 blur-3xl -z-10"></div>
               
               <!-- Mascot Wrapper with synchronized tilt and clay blush overlay -->
-              <div class="relative w-[360px] h-[360px] sm:w-[480px] sm:h-[480px] md:w-[580px] md:h-[580px] lg:w-[680px] lg:h-[680px] xl:w-[780px] xl:h-[780px] max-h-[82vh] transform -rotate-[7deg] group-hover:-rotate-[5.5deg] transition-transform duration-700 ease-out">
+              <div
+                id="fox-mascot-wrapper"
+                class="relative w-[360px] h-[360px] sm:w-[480px] sm:h-[480px] md:w-[580px] md:h-[580px] lg:w-[680px] lg:h-[680px] xl:w-[780px] xl:h-[780px] max-h-[82vh] transform -rotate-[7deg] hover:-rotate-[5.5deg] transition-transform duration-700 ease-out cursor-grab active:cursor-grabbing"
+                title="Pet the fox by moving your cursor back and forth!"
+              >
                 
                 <!-- Fox Logo Image -->
                 <img
                   src="/assets/fox-dpi-logo.png"
                   alt="FOX DPI 3D Mascot"
-                  class="w-full h-full object-contain drop-shadow-[0_45px_70px_rgba(0,0,0,0.75)]"
+                  class="w-full h-full object-contain drop-shadow-[0_45px_70px_rgba(0,0,0,0.75)] pointer-events-none"
                 />
 
-                <!-- Claymorphic Blush: Left Cheek -->
-                <div class="absolute left-[24.5%] top-[69%] -translate-x-1/2 -translate-y-1/2 pointer-events-none opacity-0 scale-75 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]">
+                <!-- Claymorphic Blush: Left Cheek (Easter Egg Petting Animation) -->
+                <div class="fox-blush fox-blush-left absolute left-[24.5%] top-[69%] pointer-events-none">
                   <!-- Soft Clay Bloom / Glow -->
                   <div class="absolute -inset-2 bg-[#FF4F79]/25 blur-md rounded-full -z-10"></div>
                   <!-- Three Clay Blush Lines -->
@@ -107,8 +127,8 @@ import '../styles/global.css';
                   </div>
                 </div>
 
-                <!-- Claymorphic Blush: Right Cheek -->
-                <div class="absolute right-[24.5%] top-[69%] translate-x-1/2 -translate-y-1/2 pointer-events-none opacity-0 scale-75 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300 delay-75 ease-[cubic-bezier(0.34,1.56,0.64,1)]">
+                <!-- Claymorphic Blush: Right Cheek (Easter Egg Petting Animation) -->
+                <div class="fox-blush fox-blush-right absolute right-[24.5%] top-[69%] pointer-events-none">
                   <!-- Soft Clay Bloom / Glow -->
                   <div class="absolute -inset-2 bg-[#FF4F79]/25 blur-md rounded-full -z-10"></div>
                   <!-- Three Clay Blush Lines -->
@@ -594,6 +614,117 @@ import '../styles/global.css';
             }
           }
         }, { passive: false });
+
+        // ================= LIGHTWEIGHT PETTING EASTER EGG =================
+        // Rubbing the cursor back and forth over the mascot tickles it and triggers the blush!
+        const foxMascotWrapper = document.getElementById('fox-mascot-wrapper');
+        const blushNodes = document.querySelectorAll('.fox-blush');
+
+        if (foxMascotWrapper && blushNodes.length > 0) {
+          let lastMouseX = 0;
+          let currentDir = 0; // 1 for right, -1 for left
+          let rubCounter = 0;
+          let lastRubTime = 0;
+          let blushTimeoutId: ReturnType<typeof setTimeout> | null = null;
+          const REQUIRED_RUBS = 3; // 3 back-and-forth direction switches
+          const MIN_PIXEL_STROKE = 16; // Minimum movement to be considered a deliberate stroke
+
+          function triggerBlush() {
+            blushNodes.forEach((node) => node.classList.add('is-blushing'));
+            if (blushTimeoutId) clearTimeout(blushTimeoutId);
+            // Fades away 750ms after petting stops
+            blushTimeoutId = setTimeout(() => {
+              blushNodes.forEach((node) => node.classList.remove('is-blushing'));
+              rubCounter = 0;
+            }, 750);
+          }
+
+          function fadeBlushImmediate() {
+            if (blushTimeoutId) clearTimeout(blushTimeoutId);
+            blushNodes.forEach((node) => node.classList.remove('is-blushing'));
+            lastMouseX = 0;
+            currentDir = 0;
+            rubCounter = 0;
+            lastTouchX = 0;
+            touchDir = 0;
+            touchRubCount = 0;
+          }
+
+          foxMascotWrapper.addEventListener('mousemove', (e) => {
+            const currentX = e.clientX;
+            const currentTime = Date.now();
+
+            if (lastMouseX === 0) {
+              lastMouseX = currentX;
+              lastRubTime = currentTime;
+              return;
+            }
+
+            // Reset counter if idle for more than 750ms
+            if (currentTime - lastRubTime > 750) {
+              rubCounter = 0;
+            }
+
+            const diffX = currentX - lastMouseX;
+
+            if (Math.abs(diffX) >= MIN_PIXEL_STROKE) {
+              const newDir = diffX > 0 ? 1 : -1;
+
+              // Direction reversed: back-and-forth stroke registered!
+              if (currentDir !== 0 && newDir !== currentDir) {
+                rubCounter++;
+                lastRubTime = currentTime;
+
+                if (rubCounter >= REQUIRED_RUBS) {
+                  triggerBlush();
+                }
+              }
+
+              currentDir = newDir;
+              lastMouseX = currentX;
+            }
+          });
+
+          foxMascotWrapper.addEventListener('mouseleave', fadeBlushImmediate);
+          foxMascotWrapper.addEventListener('touchend', fadeBlushImmediate, { passive: true });
+          foxMascotWrapper.addEventListener('touchcancel', fadeBlushImmediate, { passive: true });
+
+          // Touch screen rubbing support for mobile/tablets
+          let lastTouchX = 0;
+          let touchDir = 0;
+          let touchRubCount = 0;
+          let lastTouchTime = 0;
+
+          foxMascotWrapper.addEventListener('touchmove', (e) => {
+            if (!e.touches[0]) return;
+            const curTouchX = e.touches[0].clientX;
+            const nowTime = Date.now();
+
+            if (lastTouchX === 0) {
+              lastTouchX = curTouchX;
+              lastTouchTime = nowTime;
+              return;
+            }
+
+            if (nowTime - lastTouchTime > 750) {
+              touchRubCount = 0;
+            }
+
+            const tDiff = curTouchX - lastTouchX;
+            if (Math.abs(tDiff) >= 14) {
+              const nDir = tDiff > 0 ? 1 : -1;
+              if (touchDir !== 0 && nDir !== touchDir) {
+                touchRubCount++;
+                lastTouchTime = nowTime;
+                if (touchRubCount >= REQUIRED_RUBS) {
+                  triggerBlush();
+                }
+              }
+              touchDir = nDir;
+              lastTouchX = curTouchX;
+            }
+          }, { passive: true });
+        }
       </script>
 
     </div>
