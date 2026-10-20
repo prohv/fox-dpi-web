@@ -32,6 +32,19 @@ import '../styles/global.css';
       .fox-blush-right.is-blushing {
         opacity: 1 !important;
       }
+      /* Hover tilt and cursor applied ONLY when touching opaque fox pixels */
+      #fox-mascot-wrapper {
+        cursor: default;
+        transform: rotate(-7deg);
+        transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      #fox-mascot-wrapper.is-touching-fox {
+        transform: rotate(-5.5deg);
+        cursor: grab;
+      }
+      #fox-mascot-wrapper.is-touching-fox:active {
+        cursor: grabbing;
+      }
     </style>
   </head>
   <body class="bg-[#1C1F28] text-white min-h-screen overflow-x-hidden selection:bg-fox-orange selection:text-white antialiased">
@@ -96,7 +109,7 @@ import '../styles/global.css';
           
           <!-- LEFT SIDE: Enormous Fox Mascot -->
           <div class="lg:col-span-5 xl:col-span-6 relative flex justify-center lg:justify-start z-20">
-            <div class="relative group cursor-pointer -ml-12 sm:-ml-24 lg:-ml-40 xl:-ml-52 -translate-x-3 sm:-translate-x-6 lg:-translate-x-8 translate-y-3 lg:translate-y-6 select-none">
+            <div class="relative -ml-12 sm:-ml-24 lg:-ml-40 xl:-ml-52 -translate-x-3 sm:-translate-x-6 lg:-translate-x-8 translate-y-3 lg:translate-y-6 select-none">
               
               <!-- Giant Soft Ambient Drop Shadow -->
               <div class="absolute inset-8 rounded-full bg-black/60 blur-3xl -z-10"></div>
@@ -104,12 +117,13 @@ import '../styles/global.css';
               <!-- Mascot Wrapper with synchronized tilt and clay blush overlay -->
               <div
                 id="fox-mascot-wrapper"
-                class="relative w-[360px] h-[360px] sm:w-[480px] sm:h-[480px] md:w-[580px] md:h-[580px] lg:w-[680px] lg:h-[680px] xl:w-[780px] xl:h-[780px] max-h-[82vh] transform -rotate-[7deg] hover:-rotate-[5.5deg] transition-transform duration-700 ease-out cursor-grab active:cursor-grabbing"
+                class="relative w-[360px] h-[360px] sm:w-[480px] sm:h-[480px] md:w-[580px] md:h-[580px] lg:w-[680px] lg:h-[680px] xl:w-[780px] xl:h-[780px] max-h-[82vh]"
                 title="Pet the fox by moving your cursor back and forth!"
               >
                 
                 <!-- Fox Logo Image -->
                 <img
+                  id="fox-mascot-img"
                   src="/assets/fox-dpi-logo.png"
                   alt="FOX DPI 3D Mascot"
                   class="w-full h-full object-contain drop-shadow-[0_45px_70px_rgba(0,0,0,0.75)] pointer-events-none"
@@ -618,9 +632,65 @@ import '../styles/global.css';
         // ================= LIGHTWEIGHT PETTING EASTER EGG =================
         // Rubbing the cursor back and forth over the mascot tickles it and triggers the blush!
         const foxMascotWrapper = document.getElementById('fox-mascot-wrapper');
+        const foxImgEl = document.getElementById('fox-mascot-img') as HTMLImageElement;
         const blushNodes = document.querySelectorAll('.fox-blush');
 
         if (foxMascotWrapper && blushNodes.length > 0) {
+          // --- In-Memory Canvas Alpha Hit Testing ---
+          const CANVAS_W = 200;
+          const CANVAS_H = 181;
+          const alphaCanvas = document.createElement('canvas');
+          alphaCanvas.width = CANVAS_W;
+          alphaCanvas.height = CANVAS_H;
+          const alphaCtx = alphaCanvas.getContext('2d', { willReadFrequently: true });
+          let isAlphaReady = false;
+
+          function loadAlphaMask() {
+            if (!foxImgEl || !alphaCtx) return;
+            const maskImg = new Image();
+            maskImg.src = foxImgEl.src;
+            maskImg.onload = () => {
+              alphaCtx.drawImage(maskImg, 0, 0, CANVAS_W, CANVAS_H);
+              isAlphaReady = true;
+            };
+            if (foxImgEl.complete && foxImgEl.naturalWidth > 0) {
+              alphaCtx.drawImage(foxImgEl, 0, 0, CANVAS_W, CANVAS_H);
+              isAlphaReady = true;
+            }
+          }
+          loadAlphaMask();
+
+          function isPointOpaque(clientX: number, clientY: number): boolean {
+            if (!foxMascotWrapper || !alphaCtx || !isAlphaReady) return true;
+            const rect = foxMascotWrapper.getBoundingClientRect();
+            const cx = rect.left + rect.width / 2;
+            const cy = rect.top + rect.height / 2;
+
+            // Tilt angle (-5.5deg when hovered/touching, -7deg default)
+            const isTouching = foxMascotWrapper.classList.contains('is-touching-fox');
+            const angleDeg = isTouching ? -5.5 : -7;
+            const rad = (angleDeg * Math.PI) / 180;
+
+            // Un-rotate the point back into standard box coordinates
+            const cos = Math.cos(-rad);
+            const sin = Math.sin(-rad);
+            const dx = clientX - cx;
+            const dy = clientY - cy;
+
+            const localX = dx * cos - dy * sin + foxMascotWrapper.offsetWidth / 2;
+            const localY = dx * sin + dy * cos + foxMascotWrapper.offsetHeight / 2;
+
+            const canvasX = (localX / foxMascotWrapper.offsetWidth) * CANVAS_W;
+            const canvasY = (localY / foxMascotWrapper.offsetHeight) * CANVAS_H;
+
+            if (canvasX < 0 || canvasX >= CANVAS_W || canvasY < 0 || canvasY >= CANVAS_H) {
+              return false;
+            }
+
+            const alpha = alphaCtx.getImageData(Math.floor(canvasX), Math.floor(canvasY), 1, 1).data[3];
+            return alpha > 15;
+          }
+
           let lastMouseX = 0;
           let currentDir = 0; // 1 for right, -1 for left
           let rubCounter = 0;
@@ -640,6 +710,7 @@ import '../styles/global.css';
           }
 
           function fadeBlushImmediate() {
+            if (foxMascotWrapper) foxMascotWrapper.classList.remove('is-touching-fox');
             if (blushTimeoutId) clearTimeout(blushTimeoutId);
             blushNodes.forEach((node) => node.classList.remove('is-blushing'));
             lastMouseX = 0;
@@ -651,6 +722,20 @@ import '../styles/global.css';
           }
 
           foxMascotWrapper.addEventListener('mousemove', (e) => {
+            const isOpaque = isPointOpaque(e.clientX, e.clientY);
+
+            if (!isOpaque) {
+              // Cursor is in transparent corner space: do not trigger hover or petting
+              foxMascotWrapper.classList.remove('is-touching-fox');
+              lastMouseX = 0;
+              currentDir = 0;
+              rubCounter = 0;
+              return;
+            }
+
+            // Genuine cursor touch on opaque fox pixels
+            foxMascotWrapper.classList.add('is-touching-fox');
+
             const currentX = e.clientX;
             const currentTime = Date.now();
 
@@ -698,6 +783,17 @@ import '../styles/global.css';
           foxMascotWrapper.addEventListener('touchmove', (e) => {
             if (!e.touches[0]) return;
             const curTouchX = e.touches[0].clientX;
+            const curTouchY = e.touches[0].clientY;
+
+            if (!isPointOpaque(curTouchX, curTouchY)) {
+              foxMascotWrapper.classList.remove('is-touching-fox');
+              lastTouchX = 0;
+              touchDir = 0;
+              touchRubCount = 0;
+              return;
+            }
+
+            foxMascotWrapper.classList.add('is-touching-fox');
             const nowTime = Date.now();
 
             if (lastTouchX === 0) {
