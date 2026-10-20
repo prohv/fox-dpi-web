@@ -67,9 +67,13 @@ import '../styles/global.css';
       <!-- ================= HERO SECTION ================= -->
       <section class="relative w-full flex-1 flex items-center pt-3 lg:pt-6 pb-6 lg:pb-10">
         
-        <!-- Far-Right Bleed Planet (Matches screenshot cropped spherical element) -->
-        <div class="hidden xl:block absolute right-0 top-1/2 translate-x-1/3 -translate-y-12 pointer-events-none select-none z-10">
-          <div class="w-72 h-72 rounded-full bg-gradient-to-br from-[#A0457A] via-[#5C2B6A] to-[#E59835] shadow-[inset_-25px_-25px_50px_rgba(0,0,0,0.6)] opacity-90 blur-[0.3px]"></div>
+        <!-- Far-Right Bleed Internet Globe (Matches screenshot cropped spherical element, moved down slightly & smaller) -->
+        <div class="hidden xl:block absolute right-0 top-[56%] translate-x-1/3 -translate-y-2 pointer-events-none select-none z-10">
+          <img
+            src="/assets/internet.png"
+            alt="Internet Globe"
+            class="w-56 h-56 xl:w-64 xl:h-64 object-contain drop-shadow-[0_20px_40px_rgba(0,0,0,0.6)] transform rotate-[14deg]"
+          />
         </div>
 
         <div class="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-0 items-center">
@@ -85,17 +89,21 @@ import '../styles/global.css';
               <img
                 src="/assets/fox-dpi-logo.png"
                 alt="FOX DPI 3D Mascot"
-                class="w-[360px] h-[360px] sm:w-[480px] sm:h-[480px] md:w-[580px] md:h-[580px] lg:w-[680px] lg:h-[680px] xl:w-[780px] xl:h-[780px] max-h-[82vh] object-contain drop-shadow-[0_45px_70px_rgba(0,0,0,0.75)] transform -rotate-[7deg] hover:-rotate-[4deg] transition-transform duration-700 ease-out"
+                class="w-[360px] h-[360px] sm:w-[480px] sm:h-[480px] md:w-[580px] md:h-[580px] lg:w-[680px] lg:h-[680px] xl:w-[780px] xl:h-[780px] max-h-[82vh] object-contain drop-shadow-[0_45px_70px_rgba(0,0,0,0.75)] transform -rotate-[7deg] hover:-rotate-[5.5deg] transition-transform duration-700 ease-out"
               />
             </div>
           </div>
 
           <!-- RIGHT SIDE: Headline, Paragraph, Actions & Metrics (Moved slightly left as requested) -->
-          <div class="lg:col-span-7 xl:col-span-6 z-20 flex flex-col items-start lg:-ml-6 xl:-ml-10 pr-4 sm:pr-8">
+          <div class="lg:col-span-7 xl:col-span-6 z-20 flex flex-col items-start lg:-ml-6 xl:-ml-10 -translate-y-4 lg:-translate-y-8 pr-4 sm:pr-8">
             
-            <!-- Top Floating Meteor Placeholder -->
-            <div class="mb-3 flex items-center gap-2">
-              <span class="text-3xl filter drop-shadow">☄️</span>
+            <!-- Top Floating Fast Bolt (Replaces Asteroid from reference) -->
+            <div class="mb-6 sm:mb-8 -translate-y-2 sm:-translate-y-4 translate-x-2 sm:translate-x-6 select-none">
+              <img
+                src="/assets/fast-bolt.png"
+                alt="Fast Bolt"
+                class="w-[84px] h-[84px] sm:w-[96px] sm:h-[96px] object-contain drop-shadow-[0_14px_28px_rgba(0,0,0,0.5)] transform rotate-[8deg]"
+              />
             </div>
 
             <!-- Big Bold Main Headline -->
