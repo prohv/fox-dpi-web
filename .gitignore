@@ -4,6 +4,7 @@ docs/
 # Dependencies and build outputs
 node_modules/
 dist/
+.astro/
 .next/
 out/
 build/
