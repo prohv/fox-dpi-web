@@ -17,3 +17,10 @@ body {
 html {
   scroll-behavior: smooth;
 }
+
+/* Prevent selecting and dragging of images */
+img {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+}
