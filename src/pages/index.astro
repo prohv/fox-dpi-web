@@ -1,5 +1,8 @@
 ---
 import '../styles/global.css';
+import CodePreview from '../components/CodePreview.astro';
+import Benchmarks from '../components/Benchmarks.astro';
+import QuickStart from '../components/QuickStart.astro';
 import Footer from '../components/Footer.astro';
 ---
 
@@ -10,7 +13,11 @@ import Footer from '../components/Footer.astro';
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/png" href="/assets/fox-dpi-logo.png" />
     <meta name="generator" content={Astro.generator} />
-    <title>FOX DPI — Join the Amazing Fox DPI World</title>
+    <meta
+      name="description"
+      content="High-performance passive Layer 7 Deep Packet Inspection engine in Go. Inspect DNS, HTTP, TLS, and QUIC metadata with zero root CA, zero Npcap drivers, and a single native binary."
+    />
+    <title>Fox DPI — Passive Layer 7 Inspection, Zero Drivers</title>
     <!-- Google Fonts: Plus Jakarta Sans for bold geometric titles -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -59,35 +66,35 @@ import Footer from '../components/Footer.astro';
         <a href="/" class="flex items-center gap-3.5 group">
           <img
             src="/assets/fox-dpi-logo.png"
-            alt="FOX DPI Logo"
+            alt="Fox DPI Logo"
             class="w-9 h-9 object-contain drop-shadow transition-transform duration-300 group-hover:scale-105 select-none pointer-events-none"
             draggable="false"
           />
           <span class="font-extrabold text-2xl tracking-tight text-white">
-            Galactia
+            Fox DPI
           </span>
         </a>
 
         <!-- Centered Navigation Links -->
         <nav class="hidden md:flex items-center gap-10">
-          <a href="#programs" class="text-sm font-semibold text-[#8F99AC] hover:text-white transition-colors duration-200">
-            Programs
+          <a href="#features" class="text-sm font-semibold text-[#8F99AC] hover:text-white transition-colors duration-200">
+            Features
           </a>
-          <a href="#about" class="text-sm font-semibold text-[#8F99AC] hover:text-white transition-colors duration-200">
-            About Us
+          <a href="#rules" class="text-sm font-semibold text-[#8F99AC] hover:text-white transition-colors duration-200">
+            Rules
           </a>
-          <a href="#pricing" class="text-sm font-semibold text-[#8F99AC] hover:text-white transition-colors duration-200">
-            Pricing
+          <a href="#benchmarks" class="text-sm font-semibold text-[#8F99AC] hover:text-white transition-colors duration-200">
+            Benchmarks
           </a>
-          <a href="#contact" class="text-sm font-semibold text-[#8F99AC] hover:text-white transition-colors duration-200">
-            Contact
+          <a href="#install" class="text-sm font-semibold text-[#8F99AC] hover:text-white transition-colors duration-200">
+            Install
           </a>
         </nav>
 
         <!-- Right Header Action -->
         <div>
           <a
-            href="#get-started"
+            href="#install"
             class="inline-block bg-[#E85435] hover:bg-[#FF6644] active:bg-[#D64426] text-white text-sm font-bold px-7 py-2.5 rounded-lg shadow-sm transition-all duration-200 hover:-translate-y-0.5"
           >
             Get Started
@@ -174,49 +181,65 @@ import Footer from '../components/Footer.astro';
             </div>
 
             <!-- Big Bold Main Headline -->
-            <h1 class="text-5xl sm:text-6xl md:text-7xl xl:text-[84px] font-black tracking-[-0.035em] text-white leading-[1.04]">
-              Join the amazing <br />
-              galaxy world
+            <h1 class="text-5xl sm:text-6xl md:text-7xl xl:text-[82px] font-black tracking-[-0.035em] text-white leading-[1.03]">
+              Packet visibility, <br />
+              zero drivers.
             </h1>
 
             <!-- Descriptive Subtitle Paragraph -->
             <p class="text-[#8F99AC] text-base sm:text-lg lg:text-[18px] max-w-xl leading-[1.55] mt-4 font-normal">
-              Open repair of infrarenal aortic aneurysm or dissection, plus repair of associated arterial trauma.
+              Inspect live DNS, HTTP, TLS, and QUIC metadata with local process correlation and built-in threat alerts — a single native Go binary with no root CA or Npcap.
             </p>
 
+            <!-- Instant Try Copy Box -->
+            <div class="w-full max-w-md mt-6 flex items-center justify-between gap-3 bg-[#242834] border border-[#373E50] rounded-xl px-4 py-2.5 shadow-lg">
+              <code class="font-mono text-xs sm:text-sm text-[#E6ECF7] truncate">
+                <span class="text-[#FF8C42] select-none mr-2">$</span>npx foxdpi -i capture
+              </code>
+              <button
+                id="hero-copy-cmd"
+                type="button"
+                class="shrink-0 text-xs font-bold text-[#8F99AC] hover:text-white bg-[#1C1F28] hover:bg-[#2E3444] border border-white/10 px-3 py-1 rounded-lg transition-colors duration-200"
+              >
+                Copy
+              </button>
+            </div>
+
             <!-- Dual Action Buttons -->
-            <div class="flex flex-wrap items-center gap-4 mt-7">
-              <!-- Primary Action: Learn More -->
+            <div class="flex flex-wrap items-center gap-4 mt-5">
+              <!-- Primary Action: Quick Start -->
               <a
-                href="#learn-more"
+                href="#install"
                 class="bg-[#E85435] hover:bg-[#FF6644] active:bg-[#D64426] text-white font-bold text-base px-8 py-3.5 rounded-xl shadow-md transition-all duration-200 hover:-translate-y-0.5"
               >
-                Learn More
+                Quick Start
               </a>
 
-              <!-- Secondary Action: Watch Video -->
+              <!-- Secondary Action: GitHub -->
               <a
-                href="#watch-video"
+                href="https://github.com/prohv/fox-dpi"
+                target="_blank"
+                rel="noopener noreferrer"
                 class="bg-[#242834] hover:bg-[#2C3242] border border-[#373E50] text-white font-semibold text-base px-8 py-3.5 rounded-xl transition-all duration-200 hover:-translate-y-0.5"
               >
-                Watch Video
+                View on GitHub
               </a>
             </div>
 
-            <!-- Live Metrics / Social Proof Counters -->
-            <div class="flex items-center gap-7 mt-8 pt-1">
+            <!-- Key Product Facts Row -->
+            <div class="flex flex-wrap items-center gap-6 sm:gap-7 mt-8 pt-1">
               
-              <!-- Metric 1: Online Users -->
+              <!-- Fact 1: Binary Size -->
               <div class="flex items-center gap-3.5">
-                <div class="w-10 h-10 rounded-full bg-[#272B38] border border-white/10 flex items-center justify-center text-sm shadow-inner overflow-hidden">
-                  <span class="text-base">🧑‍🚀</span>
+                <div class="w-10 h-10 rounded-full bg-[#272B38] border border-white/10 flex items-center justify-center text-xs font-mono font-bold text-[#FF8C42] shadow-inner">
+                  Go
                 </div>
                 <div>
                   <div class="text-[19px] font-extrabold text-white tracking-tight leading-none">
-                    6,013
+                    ~9.2 MB
                   </div>
                   <div class="text-[12px] font-medium text-[#7E889B] mt-1">
-                    Online Users
+                    Static binary
                   </div>
                 </div>
               </div>
@@ -224,17 +247,35 @@ import Footer from '../components/Footer.astro';
               <!-- Vertical Divider Line -->
               <div class="h-8 w-[1px] bg-[#2E3545]"></div>
 
-              <!-- Metric 2: Downloads -->
+              <!-- Fact 2: Platforms -->
               <div class="flex items-center gap-3.5">
-                <div class="w-10 h-10 rounded-full bg-[#272B38] border border-white/10 flex items-center justify-center text-sm shadow-inner overflow-hidden">
-                  <span class="text-sm">✦</span>
+                <div class="w-10 h-10 rounded-full bg-[#272B38] border border-white/10 flex items-center justify-center text-sm text-cyan-300 shadow-inner">
+                  ✦
                 </div>
                 <div>
                   <div class="text-[19px] font-extrabold text-white tracking-tight leading-none">
-                    6,713
+                    6 targets
                   </div>
                   <div class="text-[12px] font-medium text-[#7E889B] mt-1">
-                    Downloads
+                    Win · Linux · macOS
+                  </div>
+                </div>
+              </div>
+
+              <!-- Vertical Divider Line -->
+              <div class="hidden sm:block h-8 w-[1px] bg-[#2E3545]"></div>
+
+              <!-- Fact 3: License -->
+              <div class="hidden sm:flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-full bg-[#272B38] border border-white/10 flex items-center justify-center text-[11px] font-mono font-bold text-emerald-300 shadow-inner">
+                  MIT
+                </div>
+                <div>
+                  <div class="text-[19px] font-extrabold text-white tracking-tight leading-none">
+                    v0.2.0
+                  </div>
+                  <div class="text-[12px] font-medium text-[#7E889B] mt-1">
+                    Open source
                   </div>
                 </div>
               </div>
@@ -257,7 +298,7 @@ import Footer from '../components/Footer.astro';
             type="button"
             class="hidden md:block text-2xl lg:text-4xl font-extrabold text-[#8F99AC]/25 hover:text-[#8F99AC]/50 transition-colors duration-300 tracking-tight whitespace-nowrap cursor-pointer text-right max-w-[280px] truncate"
           >
-            Simulate Traffic
+            Investigate
           </button>
 
           <!-- Center Active Title (Prominent White) -->
@@ -265,7 +306,7 @@ import Footer from '../components/Footer.astro';
             id="feat-active-title"
             class="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight text-center whitespace-nowrap transition-all duration-500 ease-out"
           >
-            Explore Universe
+            No Drivers
           </h2>
 
           <!-- Right Inactive Title (Faded) -->
@@ -274,7 +315,7 @@ import Footer from '../components/Footer.astro';
             type="button"
             class="hidden md:block text-2xl lg:text-4xl font-extrabold text-[#8F99AC]/25 hover:text-[#8F99AC]/50 transition-colors duration-300 tracking-tight whitespace-nowrap cursor-pointer text-left max-w-[280px] truncate"
           >
-            Meet Other Peers
+            Passive L7
           </button>
         </div>
 
@@ -284,21 +325,21 @@ import Footer from '../components/Footer.astro';
           <!-- LEFT COLUMN: Subhead, Description & Link -->
           <div id="feat-left-col" class="lg:col-span-4 flex flex-col items-start transition-all duration-500 ease-out">
             <h3 id="feat-left-title" class="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
-              A World Without <br /> Limits
+              No Drivers, <br /> No Root CA
             </h3>
             <p id="feat-left-desc" class="text-[#8F99AC] text-[15px] leading-relaxed max-w-xs mt-3.5 font-normal">
-              Direct repair of aneurysm, pseudoaneurysm, or excision (partial or total) and graft insertion.
+              Captures natively via OS kernel raw sockets — Winsock2 on Windows, AF_PACKET on Linux, and BPF on macOS.
             </p>
             
             <div class="mt-8 sm:mt-12 flex flex-col items-start">
               <span id="feat-left-note" class="text-xs sm:text-[13px] text-[#7E889B] font-medium mb-1">
-                You can visit every planet in every galaxy
+                No Npcap, WinPcap, Wireshark, or TLS interception
               </span>
               <a
-                href="#learn-more"
+                href="#install"
                 class="text-sm font-bold text-[#E85435] hover:text-[#FF6644] transition-colors inline-flex items-center gap-1 group"
               >
-                Learn More
+                Quick Start
                 <span class="inline-block transition-transform duration-200 group-hover:translate-x-0.5">→</span>
               </a>
             </div>
@@ -308,7 +349,7 @@ import Footer from '../components/Footer.astro';
           <div class="lg:col-span-4 flex items-center justify-center relative">
             <div class="relative w-72 h-72 sm:w-88 sm:h-88 lg:w-96 lg:h-96 flex items-center justify-center select-none">
               
-              <!-- Floating 4-Point Golden Star (From reference) -->
+              <!-- Floating 4-Point Golden Star -->
               <div class="absolute -top-2 right-12 text-[#FFB649] text-2xl animate-pulse filter drop-shadow">
                 ✦
               </div>
@@ -317,12 +358,12 @@ import Footer from '../components/Footer.astro';
               <div id="feat-center-img-wrap" class="relative transition-all duration-500 ease-out transform select-none pointer-events-none">
                 <img
                   id="feat-center-img"
-                  src="/assets/internet.png"
-                  alt="Feature Showcase"
+                  src="/assets/fox-dpi-logo.png"
+                  alt="Fox DPI Feature Showcase"
                   class="w-64 h-64 sm:w-72 sm:h-72 object-contain drop-shadow-[0_30px_50px_rgba(0,0,0,0.6)] select-none pointer-events-none"
                   draggable="false"
                 />
-                <!-- Small Secondary Planet / Bolt Accent (From reference base of tripod) -->
+                <!-- Small Secondary Bolt Accent -->
                 <div class="absolute -bottom-2 -left-4 w-16 h-16 pointer-events-none select-none">
                   <img
                     src="/assets/fast-bolt.png"
@@ -336,35 +377,27 @@ import Footer from '../components/Footer.astro';
             </div>
           </div>
 
-          <!-- RIGHT COLUMN: Subhead, Description & Explorers Avatars -->
+          <!-- RIGHT COLUMN: Subhead, Description & Protocol Badges -->
           <div id="feat-right-col" class="lg:col-span-4 flex flex-col items-start lg:items-end lg:text-left transition-all duration-500 ease-out">
             <div class="flex flex-col items-start max-w-xs">
               <h3 id="feat-right-title" class="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
-                There Are More <br /> Than 200 Stars
+                Six Native <br /> Static Targets
               </h3>
               <p id="feat-right-desc" class="text-[#8F99AC] text-[15px] leading-relaxed mt-3.5 font-normal">
-                Direct repair of aneurysm, pseudoaneurysm, or excision (partial or total) and graft insertion.
+                Cross-compiled with CGO_ENABLED=0 for Windows, Linux, and macOS on both amd64 and arm64.
               </p>
               
               <div class="mt-8 sm:mt-12 flex flex-col items-start">
                 <span id="feat-right-note" class="text-xs sm:text-[13px] text-white font-bold mb-2.5">
-                  With 600 Explorers
+                  ~9.2 MB stripped binary
                 </span>
                 
-                <!-- Overlapping User Avatars Row (Direct match to reference) -->
-                <div class="flex items-center -space-x-2">
-                  <div class="w-9 h-9 rounded-full bg-[#3B4152] border-2 border-[#1C1F28] flex items-center justify-center text-xs shadow-sm overflow-hidden font-bold">
-                    🧑‍🚀
-                  </div>
-                  <div class="w-9 h-9 rounded-full bg-[#4A3D58] border-2 border-[#1C1F28] flex items-center justify-center text-xs shadow-sm overflow-hidden font-bold">
-                    🤠
-                  </div>
-                  <div class="w-9 h-9 rounded-full bg-[#523E3A] border-2 border-[#1C1F28] flex items-center justify-center text-xs shadow-sm overflow-hidden font-bold">
-                    👩‍💻
-                  </div>
-                  <div class="w-9 h-9 rounded-full bg-[#334650] border-2 border-[#1C1F28] flex items-center justify-center text-xs shadow-sm overflow-hidden font-bold">
-                    👨‍🔬
-                  </div>
+                <!-- Protocol / Status Pills -->
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="font-mono text-[10px] font-bold px-2.5 py-1 rounded-full bg-cyan-400/10 text-cyan-300 border border-cyan-400/20">TLS</span>
+                  <span class="font-mono text-[10px] font-bold px-2.5 py-1 rounded-full bg-orange-300/10 text-orange-200 border border-orange-300/20">HTTP</span>
+                  <span class="font-mono text-[10px] font-bold px-2.5 py-1 rounded-full bg-violet-300/10 text-violet-200 border border-violet-300/20">DNS</span>
+                  <span class="font-mono text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-400/10 text-emerald-300 border border-emerald-400/20">QUIC</span>
                 </div>
               </div>
             </div>
@@ -398,30 +431,28 @@ import Footer from '../components/Footer.astro';
 
       </section>
 
-      <!-- ================= 4-BLOCK BENTO FEATURE CARDS (NO TITLE) ================= -->
-      <section class="w-full max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-20 py-16 lg:py-24">
+      <!-- ================= 4-BLOCK BENTO FEATURE CARDS ================= -->
+      <section class="w-full max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-20 py-14 lg:py-20">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
           
           <!-- Card 1 (Fox Image) -->
           <div class="bg-[#242834] border border-white/5 rounded-[26px] p-7 sm:p-9 lg:p-10 flex items-center justify-between gap-4 relative overflow-hidden group hover:border-white/10 hover:bg-[#272B38] transition-all duration-300 shadow-xl min-h-[240px] sm:min-h-[260px]">
-            <!-- Left Content -->
-            <div class="flex flex-col items-start z-10 max-w-[260px] sm:max-w-[280px]">
+            <div class="flex flex-col items-start z-10 max-w-[260px] sm:max-w-[290px]">
               <h3 class="text-2xl sm:text-[27px] font-extrabold text-white leading-[1.18] tracking-tight">
-                Explore New <br />
-                Planets
+                Native Kernel <br />
+                Raw Sockets
               </h3>
               <p class="text-[#8F99AC] text-[13.5px] sm:text-[14.5px] leading-relaxed mt-3.5 font-normal">
-                Open repair of infrarenal aortic aneurysm or dissection, plus repair of associated.
+                Zero Npcap, WinPcap, or Wireshark drivers. Runs natively on Windows, Linux, and macOS from one 9.2 MB binary.
               </p>
               <a
-                href="#download"
+                href="#install"
                 class="mt-5 sm:mt-6 text-[13.5px] font-bold text-[#E85435] hover:text-[#FF6644] transition-colors inline-flex items-center gap-1"
               >
-                Download Now
+                See Platforms →
               </a>
             </div>
 
-            <!-- Right 3D Visual (Fox Mascot) -->
             <div class="w-32 sm:w-44 lg:w-48 h-32 sm:h-44 lg:h-48 shrink-0 flex items-center justify-center select-none pointer-events-none">
               <img
                 src="/assets/fox-dpi-logo.png"
@@ -434,24 +465,22 @@ import Footer from '../components/Footer.astro';
 
           <!-- Card 2 (Internet Image) -->
           <div class="bg-[#242834] border border-white/5 rounded-[26px] p-7 sm:p-9 lg:p-10 flex items-center justify-between gap-4 relative overflow-hidden group hover:border-white/10 hover:bg-[#272B38] transition-all duration-300 shadow-xl min-h-[240px] sm:min-h-[260px]">
-            <!-- Left Content -->
-            <div class="flex flex-col items-start z-10 max-w-[260px] sm:max-w-[280px]">
+            <div class="flex flex-col items-start z-10 max-w-[260px] sm:max-w-[290px]">
               <h3 class="text-2xl sm:text-[27px] font-extrabold text-white leading-[1.18] tracking-tight">
-                Create Universe <br />
-                Simulation
+                QUIC, TLS &amp; <br />
+                JA4 Visibility
               </h3>
               <p class="text-[#8F99AC] text-[13.5px] sm:text-[14.5px] leading-relaxed mt-3.5 font-normal">
-                Open repair of infrarenal aortic aneurysm or dissection, plus repair.
+                Extracts SNI, TLS versions, QUIC v1/v2 Initials, HTTP/1.1 headers, and DNS Shannon entropy passively.
               </p>
               <a
-                href="#download"
+                href="#rules"
                 class="mt-5 sm:mt-6 text-[13.5px] font-bold text-[#E85435] hover:text-[#FF6644] transition-colors inline-flex items-center gap-1"
               >
-                Download Now
+                Inspect Sample Event →
               </a>
             </div>
 
-            <!-- Right 3D Visual (Internet Globe) -->
             <div class="w-32 sm:w-44 lg:w-48 h-32 sm:h-44 lg:h-48 shrink-0 flex items-center justify-center select-none pointer-events-none">
               <img
                 src="/assets/internet.png"
@@ -462,31 +491,29 @@ import Footer from '../components/Footer.astro';
             </div>
           </div>
 
-          <!-- Card 3 (Fox Image Alternate) -->
+          <!-- Card 3 (Fast Bolt) -->
           <div class="bg-[#242834] border border-white/5 rounded-[26px] p-7 sm:p-9 lg:p-10 flex items-center justify-between gap-4 relative overflow-hidden group hover:border-white/10 hover:bg-[#272B38] transition-all duration-300 shadow-xl min-h-[240px] sm:min-h-[260px]">
-            <!-- Left Content -->
-            <div class="flex flex-col items-start z-10 max-w-[260px] sm:max-w-[280px]">
+            <div class="flex flex-col items-start z-10 max-w-[260px] sm:max-w-[290px]">
               <h3 class="text-2xl sm:text-[27px] font-extrabold text-white leading-[1.18] tracking-tight">
-                Autonomous <br />
-                Packet Routing
+                Built-in Threat <br />
+                &amp; Evasion Alerts
               </h3>
               <p class="text-[#8F99AC] text-[13.5px] sm:text-[14.5px] leading-relaxed mt-3.5 font-normal">
-                Intelligently fracture and disguise network payloads at socket level seamlessly.
+                Flags high-port TLS C2, port spoofing, padding evasion, DNS tunneling, metadata SSRF, secret leaks, and exfil webhooks.
               </p>
               <a
-                href="#download"
+                href="#rules"
                 class="mt-5 sm:mt-6 text-[13.5px] font-bold text-[#E85435] hover:text-[#FF6644] transition-colors inline-flex items-center gap-1"
               >
-                Download Now
+                View Rule Schema →
               </a>
             </div>
 
-            <!-- Right 3D Visual (Fox Mascot) -->
-            <div class="w-32 sm:w-44 lg:w-48 h-32 sm:h-44 lg:h-48 shrink-0 flex items-center justify-center select-none pointer-events-none">
+            <div class="w-28 sm:w-40 lg:w-44 h-28 sm:h-40 lg:h-44 shrink-0 flex items-center justify-center select-none pointer-events-none">
               <img
-                src="/assets/fox-dpi-logo.png"
-                alt="Fox Mascot"
-                class="w-full h-full object-contain drop-shadow-[0_20px_35px_rgba(0,0,0,0.55)] group-hover:scale-105 transition-transform duration-500 ease-out select-none pointer-events-none"
+                src="/assets/fast-bolt.png"
+                alt="Fast Bolt"
+                class="w-full h-full object-contain drop-shadow-[0_20px_35px_rgba(0,0,0,0.55)] group-hover:scale-105 group-hover:rotate-6 transition-transform duration-500 ease-out select-none pointer-events-none"
                 draggable="false"
               />
             </div>
@@ -494,29 +521,27 @@ import Footer from '../components/Footer.astro';
 
           <!-- Card 4 (Internet Image Alternate) -->
           <div class="bg-[#242834] border border-white/5 rounded-[26px] p-7 sm:p-9 lg:p-10 flex items-center justify-between gap-4 relative overflow-hidden group hover:border-white/10 hover:bg-[#272B38] transition-all duration-300 shadow-xl min-h-[240px] sm:min-h-[260px]">
-            <!-- Left Content -->
-            <div class="flex flex-col items-start z-10 max-w-[260px] sm:max-w-[280px]">
+            <div class="flex flex-col items-start z-10 max-w-[260px] sm:max-w-[290px]">
               <h3 class="text-2xl sm:text-[27px] font-extrabold text-white leading-[1.18] tracking-tight">
-                Global Network <br />
-                Mesh Core
+                TUI, History &amp; <br />
+                Grafana Ready
               </h3>
               <p class="text-[#8F99AC] text-[13.5px] sm:text-[14.5px] leading-relaxed mt-3.5 font-normal">
-                Connect across decentralized encrypted relays with sub-millisecond overhead.
+                30 FPS terminal HUD, headless JSONL streaming, rotated <code class="font-mono text-xs text-[#D7DFEE]">.gz</code> log search, and a bundled Prometheus/Loki/Grafana stack.
               </p>
               <a
-                href="#download"
+                href="#install"
                 class="mt-5 sm:mt-6 text-[13.5px] font-bold text-[#E85435] hover:text-[#FF6644] transition-colors inline-flex items-center gap-1"
               >
-                Download Now
+                Explore Commands →
               </a>
             </div>
 
-            <!-- Right 3D Visual (Internet Globe) -->
             <div class="w-32 sm:w-44 lg:w-48 h-32 sm:h-44 lg:h-48 shrink-0 flex items-center justify-center select-none pointer-events-none">
               <img
                 src="/assets/internet.png"
                 alt="Internet Globe"
-                class="w-full h-full object-contain drop-shadow-[0_20px_35px_rgba(0,0,0,0.55)] group-hover:scale-105 group-hover:rotate-6 transition-transform duration-500 ease-out select-none pointer-events-none"
+                class="w-full h-full object-contain drop-shadow-[0_20px_35px_rgba(0,0,0,0.55)] group-hover:scale-105 group-hover:-rotate-6 transition-transform duration-500 ease-out select-none pointer-events-none"
                 draggable="false"
               />
             </div>
@@ -525,59 +550,81 @@ import Footer from '../components/Footer.astro';
         </div>
       </section>
 
-      <!-- ================= FOOTER PROTOTYPE ================= -->
+      <!-- ================= RULES & TELEMETRY PREVIEW ================= -->
+      <CodePreview />
+
+      <!-- ================= BENCHMARKS & QUALITY ================= -->
+      <Benchmarks />
+
+      <!-- ================= QUICK START & INSTALL ================= -->
+      <QuickStart />
+
+      <!-- ================= FOOTER ================= -->
       <Footer />
 
       <!-- Client-side Scroll Lock & Feature Switcher Controller -->
       <script>
+        const heroCopyBtn = document.getElementById('hero-copy-cmd');
+        if (heroCopyBtn) {
+          heroCopyBtn.addEventListener('click', async () => {
+            try {
+              await navigator.clipboard.writeText('npx foxdpi -i capture');
+              heroCopyBtn.textContent = 'Copied';
+              setTimeout(() => { heroCopyBtn.textContent = 'Copy'; }, 1400);
+            } catch {
+              // Ignore clipboard errors in restricted contexts
+            }
+          });
+        }
+
         const featuresData = [
           {
-            topPrev: 'Kernel Driver',
-            topActive: 'Simulate Traffic',
-            topNext: 'Explore Universe',
-            leftTitle: 'A Tunnel Without <br /> Boundaries',
-            leftDesc: 'Direct socket-level injection bypasses ISP packet filters seamlessly without CPU bottlenecks.',
-            leftNote: 'Browse every restricted protocol and domain',
+            topPrev: 'Investigate',
+            topActive: 'No Drivers',
+            topNext: 'Passive L7',
+            leftTitle: 'No Drivers, <br /> No Root CA',
+            leftDesc: 'Captures natively via OS kernel raw sockets — Winsock2 on Windows, AF_PACKET on Linux, and BPF on macOS.',
+            leftNote: 'No Npcap, WinPcap, Wireshark, or TLS interception',
             centerImg: '/assets/fox-dpi-logo.png',
-            rightTitle: 'Over 10,000 <br /> Verified Routes',
-            rightDesc: 'Scramble TLS Client Hello fingerprints without breaking web handshakes or triggering detection.',
-            rightNote: 'With 1,400+ Relays',
+            rightTitle: 'Six Native <br /> Static Targets',
+            rightDesc: 'Cross-compiled with CGO_ENABLED=0 for Windows, Linux, and macOS on both amd64 and arm64.',
+            rightNote: '~9.2 MB stripped binary',
           },
           {
-            topPrev: 'Simulate Traffic',
-            topActive: 'Explore Universe',
-            topNext: 'Meet Other Peers',
-            leftTitle: 'A World Without <br /> Limits',
-            leftDesc: 'Direct repair of aneurysm, pseudoaneurysm, or excision (partial or total) and graft insertion.',
-            leftNote: 'You can visit every planet in every galaxy',
+            topPrev: 'No Drivers',
+            topActive: 'Passive L7',
+            topNext: 'Threat Radar',
+            leftTitle: 'DNS, HTTP, <br /> TLS &amp; QUIC',
+            leftDesc: 'Extracts ClientHello SNI, TLS versions, QUIC v1/v2 Initials, optional JA4 fingerprints, and RFC 1035 DNS entropy.',
+            leftNote: '64-shard flow table & 8 KB center-out reassembly',
             centerImg: '/assets/internet.png',
-            rightTitle: 'There Are More <br /> Than 200 Stars',
-            rightDesc: 'Direct repair of aneurysm, pseudoaneurysm, or excision (partial or total) and graft insertion.',
-            rightNote: 'With 600 Explorers',
+            rightTitle: 'Private &amp; Redacted <br /> By Default',
+            rightDesc: 'Never decrypts payloads, never blocks traffic, and exports HTTP query strings as ?[redacted].',
+            rightNote: 'Zero root CA installed',
           },
           {
-            topPrev: 'Explore Universe',
-            topActive: 'Meet Other Peers',
-            topNext: 'Kernel Bypass Mode',
-            leftTitle: 'Ultra-Fast <br /> Packet Slicing',
-            leftDesc: 'Split and rearrange TCP handshake frames to evade deep packet inspection filters automatically.',
-            leftNote: 'Connect securely across decentralized nodes',
+            topPrev: 'Passive L7',
+            topActive: 'Threat Radar',
+            topNext: 'Investigate',
+            leftTitle: 'Flags Evasion <br /> Automatically',
+            leftDesc: 'Detects high-port TLS C2, port spoofing, protocol padding evasion, DNS tunneling, cloud SSRF, and exfil webhooks.',
+            leftNote: 'Duplicate Host & secret-leak protection included',
             centerImg: '/assets/fast-bolt.png',
-            rightTitle: 'Zero Latency <br /> Overhead Added',
-            rightDesc: 'High-speed eBPF driver layer processes network flows with zero degradation to bandwidth.',
-            rightNote: 'With 3,800+ Nodes',
+            rightTitle: 'Custom Local <br /> YAML Rules',
+            rightDesc: 'Match on process, protocol, domain, minimum bytes, novelty, and cooldown — validated with -check-rules.',
+            rightNote: '0 FP / 0 misses in 0.2.0 campaign',
           },
           {
-            topPrev: 'Meet Other Peers',
-            topActive: 'Kernel Bypass Mode',
-            topNext: 'Simulate Traffic',
-            leftTitle: 'Complete Privacy <br /> Shielded Core',
-            leftDesc: 'Zero-log encryption envelope guarantees total anonymity across public networks and cellular ISPs.',
-            leftNote: 'Autonomous stealth mode enabled',
+            topPrev: 'Threat Radar',
+            topActive: 'Investigate',
+            topNext: 'No Drivers',
+            leftTitle: '30 FPS TUI + <br /> Headless JSONL',
+            leftDesc: 'Interactive Bubble Tea HUD with threat radar, flow inspector drawer, and sparklines — or -headless JSONL for CI.',
+            leftNote: 'Optional live -process socket attribution',
             centerImg: '/assets/fox-dpi-logo.png',
-            rightTitle: 'Real-Time Dynamic <br /> Traffic Tumbler',
-            rightDesc: 'Continuously mutates packet patterns to confuse behavioral AI firewalls and rate limiters.',
-            rightNote: 'With 10,000+ Streams',
+            rightTitle: 'History Search <br /> &amp; Observability',
+            rightDesc: 'Query rotated .gz logs with -history, add -behavior baselines, and plug into the bundled Grafana stack.',
+            rightNote: 'Prometheus /metrics ready',
           },
         ];
 
