@@ -78,24 +78,24 @@ rules:
       <ul class="mt-6 space-y-3 text-sm text-[#A9B2C3]">
         <li class="flex items-start gap-3">
           <span class="mt-1.5 w-2 h-2 rounded-full bg-cyan-400 shrink-0"></span>
-          <span><strong class="text-white font-semibold">TLS &amp; QUIC metadata</strong> — SNI, record version, and optional <code class="font-mono text-xs text-cyan-300">-fingerprints</code> JA4.</span>
+          <span><strong class="text-white font-semibold">TLS &amp; QUIC metadata:</strong> SNI, record version, and optional <code class="font-mono text-xs text-cyan-300">-fingerprints</code> JA4.</span>
         </li>
         <li class="flex items-start gap-3">
           <span class="mt-1.5 w-2 h-2 rounded-full bg-orange-300 shrink-0"></span>
-          <span><strong class="text-white font-semibold">Secret-safe HTTP</strong> — query strings automatically exported as <code class="font-mono text-xs text-orange-200">?[redacted]</code>.</span>
+          <span><strong class="text-white font-semibold">Secret-safe HTTP:</strong> query strings automatically exported as <code class="font-mono text-xs text-orange-200">?[redacted]</code>.</span>
         </li>
         <li class="flex items-start gap-3">
           <span class="mt-1.5 w-2 h-2 rounded-full bg-violet-300 shrink-0"></span>
-          <span><strong class="text-white font-semibold">DNS &amp; history</strong> — entropy scoring plus read-only <code class="font-mono text-xs text-violet-200">-history</code> search across <code class="font-mono text-xs text-violet-200">.gz</code> logs.</span>
+          <span><strong class="text-white font-semibold">DNS &amp; history:</strong> entropy scoring plus read-only <code class="font-mono text-xs text-violet-200">-history</code> search across <code class="font-mono text-xs text-violet-200">.gz</code> logs.</span>
         </li>
       </ul>
 
       <div class="mt-7 flex flex-wrap items-center gap-2">
-        <span class="font-mono text-[11px] font-medium text-cyan-300 bg-cyan-400/10 border border-cyan-400/20 px-3 py-1 rounded-full">TLS / QUIC</span>
-        <span class="font-mono text-[11px] font-medium text-orange-200 bg-orange-300/10 border border-orange-300/20 px-3 py-1 rounded-full">HTTP/1.1</span>
-        <span class="font-mono text-[11px] font-medium text-violet-200 bg-violet-300/10 border border-violet-300/20 px-3 py-1 rounded-full">DNS</span>
-        <span class="font-mono text-[11px] font-medium text-emerald-300 bg-emerald-400/10 border border-emerald-400/20 px-3 py-1 rounded-full">Metrics</span>
-        <span class="font-mono text-[11px] font-medium text-rose-300 bg-rose-400/10 border border-rose-400/20 px-3 py-1 rounded-full">Alerts</span>
+        <span class="font-mono text-[11px] font-medium text-cyan-300 bg-cyan-400/10 border border-cyan-400/20 px-2.5 py-1 rounded-md">TLS / QUIC</span>
+        <span class="font-mono text-[11px] font-medium text-orange-200 bg-orange-300/10 border border-orange-300/20 px-2.5 py-1 rounded-md">HTTP/1.1</span>
+        <span class="font-mono text-[11px] font-medium text-violet-200 bg-violet-300/10 border border-violet-300/20 px-2.5 py-1 rounded-md">DNS</span>
+        <span class="font-mono text-[11px] font-medium text-emerald-300 bg-emerald-400/10 border border-emerald-400/20 px-2.5 py-1 rounded-md">Metrics</span>
+        <span class="font-mono text-[11px] font-medium text-rose-300 bg-rose-400/10 border border-rose-400/20 px-2.5 py-1 rounded-md">Alerts</span>
       </div>
     </div>
 
@@ -123,9 +123,17 @@ rules:
         <button
           id="code-preview-copy"
           type="button"
-          class="shrink-0 inline-flex items-center gap-1.5 text-xs font-bold text-[#8F99AC] hover:text-white bg-[#1C1F28] border border-white/5 hover:border-white/15 px-3 py-1.5 rounded-lg transition-colors duration-200"
+          aria-label="Copy snippet"
+          title="Copy snippet"
+          class="shrink-0 inline-flex items-center justify-center w-8 h-8 text-[#8F99AC] hover:text-white bg-[#1C1F28] border border-white/5 hover:border-white/15 rounded-lg transition-colors duration-200"
         >
-          <span>Copy</span>
+          <svg class="w-4 h-4 copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+            <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+          </svg>
+          <svg class="w-4 h-4 check-icon hidden text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 6 9 17l-5-5"></path>
+          </svg>
         </button>
       </div>
 
@@ -134,7 +142,7 @@ rules:
         {tabs.map((tab, idx) => (
           <div data-code-panel={tab.id} class:list={[idx === 0 ? 'block' : 'hidden']}>
             <div class="flex items-center justify-between mb-3">
-              <span class={`font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${tab.badgeClass}`}>
+              <span class={`font-mono text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md border ${tab.badgeClass}`}>
                 {tab.badge}
               </span>
               <span class="font-mono text-[11px] text-[#6D778B]">
@@ -178,16 +186,21 @@ rules:
   });
 
   if (copyBtn) {
+    let copyTimer: ReturnType<typeof setTimeout> | null = null;
     copyBtn.addEventListener('click', async () => {
       const activePanel = document.querySelector<HTMLElement>(`[data-code-panel="${activeTabId}"] code`);
       if (!activePanel) return;
       try {
         await navigator.clipboard.writeText(activePanel.textContent || '');
-        const label = copyBtn.querySelector('span');
-        if (label) {
-          label.textContent = 'Copied';
-          setTimeout(() => { label.textContent = 'Copy'; }, 1400);
-        }
+        const copyIcon = copyBtn.querySelector('.copy-icon');
+        const checkIcon = copyBtn.querySelector('.check-icon');
+        copyIcon?.classList.add('hidden');
+        checkIcon?.classList.remove('hidden');
+        if (copyTimer) clearTimeout(copyTimer);
+        copyTimer = setTimeout(() => {
+          copyIcon?.classList.remove('hidden');
+          checkIcon?.classList.add('hidden');
+        }, 1400);
       } catch {
         // Ignore clipboard errors in restricted contexts
       }

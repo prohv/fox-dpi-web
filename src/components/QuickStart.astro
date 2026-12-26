@@ -47,6 +47,26 @@ docker compose -f deploy/grafana/docker-compose.yml up -d`,
   },
 ];
 
+function tokenizeLine(line: string) {
+  if (!line.trim()) return [];
+  if (line.trimStart().startsWith('#')) {
+    return [{ text: line, cls: 'text-[#6B758A]' }];
+  }
+  const parts = line.split(/(\s+)/);
+  let seenCmd = false;
+  return parts.map((part) => {
+    if (!part || /^\s+$/.test(part)) return { text: part, cls: '' };
+    if (!seenCmd) {
+      seenCmd = true;
+      return { text: part, cls: 'text-[#FFA368] font-semibold' };
+    }
+    if (part.startsWith('-')) {
+      return { text: part, cls: 'text-cyan-300' };
+    }
+    return { text: part, cls: 'text-[#E6ECF7]' };
+  });
+}
+
 const caveats = [
   {
     title: 'Passive observer only',
@@ -100,19 +120,29 @@ const caveats = [
       <button
         id="install-copy-btn"
         type="button"
-        class="shrink-0 inline-flex items-center gap-1.5 text-xs font-bold text-[#8F99AC] hover:text-white bg-[#1C1F28] border border-white/5 hover:border-white/15 px-3 py-1.5 rounded-lg transition-colors duration-200"
+        aria-label="Copy command"
+        title="Copy command"
+        class="shrink-0 inline-flex items-center justify-center w-8 h-8 text-[#8F99AC] hover:text-white bg-[#1C1F28] border border-white/5 hover:border-white/15 rounded-lg transition-colors duration-200"
       >
-        <span>Copy</span>
+        <svg class="w-4 h-4 copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+          <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+        </svg>
+        <svg class="w-4 h-4 check-icon hidden text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 6 9 17l-5-5"></path>
+        </svg>
       </button>
     </div>
 
     <div class="p-5 sm:p-7">
-      {installTabs.map((tab, idx) => (
-        <div data-install-panel={tab.id} class:list={[idx === 0 ? 'block' : 'hidden']}>
-          <pre class="font-mono text-[12px] sm:text-[13.5px] leading-[1.7] text-[#E6ECF7] bg-[#1C1F28] border border-white/5 rounded-2xl p-4 sm:p-5 overflow-x-auto"><code>{tab.snippet}</code></pre>
-          <p class="text-xs text-[#7E889B] mt-3.5">{tab.caption}</p>
-        </div>
-      ))}
+      <div class="h-[256px] sm:h-[268px] flex flex-col">
+        {installTabs.map((tab, idx) => (
+          <div data-install-panel={tab.id} class:list={[idx === 0 ? 'flex' : 'hidden', 'h-full flex-col justify-between']}>
+            <pre class="flex-1 font-mono text-[12px] sm:text-[13.5px] leading-[1.7] text-[#E6ECF7] bg-[#1C1F28] border border-white/5 rounded-2xl p-4 sm:p-5 overflow-auto"><code data-raw-snippet={tab.snippet}>{tab.snippet.split('\n').map((line, lineIdx, lines) => (<>{tokenizeLine(line).map((tok) => (tok.cls ? <span class={tok.cls}>{tok.text}</span> : tok.text))}{lineIdx < lines.length - 1 ? '\n' : ''}</>))}</code></pre>
+            <p class="text-xs text-[#7E889B] mt-3.5 shrink-0">{tab.caption}</p>
+          </div>
+        ))}
+      </div>
 
       <!-- Privilege Requirements Bar -->
       <div class="mt-6 pt-5 border-t border-white/5 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
@@ -165,23 +195,29 @@ const caveats = [
       });
 
       installPanels.forEach((p) => {
-        p.classList.toggle('hidden', p.dataset.installPanel !== target);
-        p.classList.toggle('block', p.dataset.installPanel === target);
+        const isActive = p.dataset.installPanel === target;
+        p.classList.toggle('hidden', !isActive);
+        p.classList.toggle('flex', isActive);
       });
     });
   });
 
   if (installCopyBtn) {
+    let copyTimer: ReturnType<typeof setTimeout> | null = null;
     installCopyBtn.addEventListener('click', async () => {
       const codeEl = document.querySelector<HTMLElement>(`[data-install-panel="${activeInstallId}"] code`);
       if (!codeEl) return;
       try {
-        await navigator.clipboard.writeText(codeEl.textContent || '');
-        const label = installCopyBtn.querySelector('span');
-        if (label) {
-          label.textContent = 'Copied';
-          setTimeout(() => { label.textContent = 'Copy'; }, 1400);
-        }
+        await navigator.clipboard.writeText(codeEl.dataset.rawSnippet || codeEl.textContent || '');
+        const copyIcon = installCopyBtn.querySelector('.copy-icon');
+        const checkIcon = installCopyBtn.querySelector('.check-icon');
+        copyIcon?.classList.add('hidden');
+        checkIcon?.classList.remove('hidden');
+        if (copyTimer) clearTimeout(copyTimer);
+        copyTimer = setTimeout(() => {
+          copyIcon?.classList.remove('hidden');
+          checkIcon?.classList.add('hidden');
+        }, 1400);
       } catch {
         // Ignore clipboard errors in restricted contexts
       }
