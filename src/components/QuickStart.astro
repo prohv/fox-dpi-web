@@ -1,0 +1,190 @@
+---
+const installTabs = [
+  {
+    id: 'npx',
+    label: 'npx / npm',
+    caption: 'No Go toolchain or packet drivers needed.',
+    snippet: `# Instant live capture (auto-detects Wi-Fi/Ethernet)
+npx foxdpi -i capture
+
+# Or install globally
+npm install -g foxdpi
+foxdpi -i capture`,
+  },
+  {
+    id: 'source',
+    label: 'From Source',
+    caption: 'Requires Go 1.26.4+ (builds static native binary with CGO_ENABLED=0).',
+    snippet: `git clone https://github.com/prohv/fox-dpi.git
+cd fox-dpi
+go build -o foxdpi ./cmd/foxdpi
+
+# Verify custom YAML rules
+./foxdpi -check-rules -rules rules.yaml`,
+  },
+  {
+    id: 'recipes',
+    label: 'Common Commands',
+    caption: 'Live attribution, offline PCAP replay, and history search.',
+    snippet: `# Full live inspection with JA4, behavior & rules
+foxdpi -i capture -process -fingerprints -behavior -rules rules.yaml
+
+# Offline PCAP replay with flow IDs
+foxdpi -f sample.pcap -timeline -o output
+
+# Search rotated logs (last 1h, headless)
+foxdpi -history -headless -o output -since 1h -destination example.org`,
+  },
+  {
+    id: 'grafana',
+    label: 'Grafana Stack',
+    caption: 'Bundled Docker Compose for Prometheus, Loki, Alloy, and Grafana.',
+    snippet: `# Expose Prometheus /metrics alongside headless JSONL
+foxdpi -i capture -headless -metrics-addr :9100
+
+# Launch observability stack (admin / foxdpi)
+docker compose -f deploy/grafana/docker-compose.yml up -d`,
+  },
+];
+
+const caveats = [
+  {
+    title: 'Passive observer only',
+    body: 'Does not decrypt TLS payloads, inspect ECH inner destinations, or block traffic.',
+  },
+  {
+    title: 'Process attribution scope',
+    body: 'Live capture only (not PCAP replay). Windows tracks established TCP; Linux/macOS cover TCP/UDP via lsof.',
+  },
+  {
+    title: 'Release status',
+    body: 'Current repo is v0.2.0; latest published npm/git tag is v0.1.5 until v0.2.0 assets are uploaded.',
+  },
+];
+---
+
+<section id="install" class="w-full max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-20 py-14 lg:py-20">
+  <div class="text-center max-w-2xl mx-auto mb-10">
+    <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#FF8C42] mb-3">
+      <span>✦</span>
+      <span>Quick Start</span>
+    </div>
+    <h2 class="text-3xl sm:text-4xl lg:text-[44px] font-black text-white tracking-[-0.03em] leading-[1.08]">
+      Up and inspecting in seconds
+    </h2>
+    <p class="text-[#8F99AC] text-sm sm:text-base mt-3.5 leading-relaxed">
+      Six pre-built native targets across Windows, Linux, and macOS (<code class="font-mono text-xs text-[#D7DFEE]">amd64</code> &amp; <code class="font-mono text-xs text-[#D7DFEE]">arm64</code>).
+    </p>
+  </div>
+
+  <!-- Tabbed Install Card -->
+  <div class="bg-[#242834] border border-white/5 rounded-[26px] shadow-xl overflow-hidden max-w-4xl mx-auto">
+    <div class="flex items-center justify-between gap-2 px-4 sm:px-6 py-3.5 border-b border-white/5 bg-[#202430]">
+      <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar">
+        {installTabs.map((tab, idx) => (
+          <button
+            type="button"
+            data-install-tab={tab.id}
+            class:list={[
+              'install-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all duration-200 whitespace-nowrap border',
+              idx === 0
+                ? 'bg-[#E85435] text-white border-transparent shadow-sm'
+                : 'bg-transparent text-[#8F99AC] border-transparent hover:text-white hover:bg-white/5',
+            ]}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+
+      <button
+        id="install-copy-btn"
+        type="button"
+        class="shrink-0 inline-flex items-center gap-1.5 text-xs font-bold text-[#8F99AC] hover:text-white bg-[#1C1F28] border border-white/5 hover:border-white/15 px-3 py-1.5 rounded-lg transition-colors duration-200"
+      >
+        <span>Copy</span>
+      </button>
+    </div>
+
+    <div class="p-5 sm:p-7">
+      {installTabs.map((tab, idx) => (
+        <div data-install-panel={tab.id} class:list={[idx === 0 ? 'block' : 'hidden']}>
+          <pre class="font-mono text-[12px] sm:text-[13.5px] leading-[1.7] text-[#E6ECF7] bg-[#1C1F28] border border-white/5 rounded-2xl p-4 sm:p-5 overflow-x-auto"><code>{tab.snippet}</code></pre>
+          <p class="text-xs text-[#7E889B] mt-3.5">{tab.caption}</p>
+        </div>
+      ))}
+
+      <!-- Privilege Requirements Bar -->
+      <div class="mt-6 pt-5 border-t border-white/5 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+        <div class="bg-[#1C1F28] border border-white/5 rounded-xl px-3.5 py-2.5">
+          <span class="font-bold text-white block mb-0.5">Windows</span>
+          <span class="text-[#8F99AC]">Run terminal as Administrator</span>
+        </div>
+        <div class="bg-[#1C1F28] border border-white/5 rounded-xl px-3.5 py-2.5">
+          <span class="font-bold text-white block mb-0.5">Linux</span>
+          <span class="text-[#8F99AC] font-mono text-[11px]">sudo</span> <span class="text-[#8F99AC]">or</span> <span class="text-[#8F99AC] font-mono text-[11px]">cap_net_raw=eip</span>
+        </div>
+        <div class="bg-[#1C1F28] border border-white/5 rounded-xl px-3.5 py-2.5">
+          <span class="font-bold text-white block mb-0.5">macOS</span>
+          <span class="text-[#8F99AC] font-mono text-[11px]">sudo ./foxdpi</span> <span class="text-[#8F99AC]">(/dev/bpf*)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Honest Caveats Strip -->
+  <div class="max-w-4xl mx-auto mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+    {caveats.map((item) => (
+      <div class="bg-[#242834]/60 border border-white/5 rounded-2xl p-5">
+        <h3 class="text-xs font-extrabold text-white tracking-tight mb-1.5">{item.title}</h3>
+        <p class="text-xs text-[#8F99AC] leading-relaxed">{item.body}</p>
+      </div>
+    ))}
+  </div>
+</section>
+
+<script>
+  const installBtns = document.querySelectorAll<HTMLButtonElement>('.install-tab-btn');
+  const installPanels = document.querySelectorAll<HTMLElement>('[data-install-panel]');
+  const installCopyBtn = document.getElementById('install-copy-btn');
+  let activeInstallId = 'npx';
+
+  const onCls = ['bg-[#E85435]', 'text-white', 'shadow-sm'];
+  const offCls = ['bg-transparent', 'text-[#8F99AC]', 'hover:text-white', 'hover:bg-white/5'];
+
+  installBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.installTab;
+      if (!target) return;
+      activeInstallId = target;
+
+      installBtns.forEach((b) => {
+        const isActive = b.dataset.installTab === target;
+        b.classList.remove(...(isActive ? offCls : onCls));
+        b.classList.add(...(isActive ? onCls : offCls));
+      });
+
+      installPanels.forEach((p) => {
+        p.classList.toggle('hidden', p.dataset.installPanel !== target);
+        p.classList.toggle('block', p.dataset.installPanel === target);
+      });
+    });
+  });
+
+  if (installCopyBtn) {
+    installCopyBtn.addEventListener('click', async () => {
+      const codeEl = document.querySelector<HTMLElement>(`[data-install-panel="${activeInstallId}"] code`);
+      if (!codeEl) return;
+      try {
+        await navigator.clipboard.writeText(codeEl.textContent || '');
+        const label = installCopyBtn.querySelector('span');
+        if (label) {
+          label.textContent = 'Copied';
+          setTimeout(() => { label.textContent = 'Copy'; }, 1400);
+        }
+      } catch {
+        // Ignore clipboard errors in restricted contexts
+      }
+    });
+  }
+</script>
