@@ -17,7 +17,7 @@ import Footer from '../components/Footer.astro';
       name="description"
       content="High-performance passive Layer 7 Deep Packet Inspection engine in Go. Inspect DNS, HTTP, TLS, and QUIC metadata with zero root CA, zero Npcap drivers, and a single native binary."
     />
-    <title>Fox DPI — Passive Layer 7 Inspection, Zero Drivers</title>
+    <title>Fox DPI | Passive Layer 7 Inspection, Zero Drivers</title>
     <!-- Google Fonts: Plus Jakarta Sans for bold geometric titles -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -55,10 +55,10 @@ import Footer from '../components/Footer.astro';
       }
     </style>
   </head>
-  <body class="bg-[#1C1F28] text-white min-h-screen overflow-x-hidden selection:bg-fox-orange selection:text-white antialiased">
+  <body class="bg-[#1C1F28] text-white min-h-screen overflow-x-clip selection:bg-fox-orange selection:text-white antialiased">
     
     <!-- Top Level Full-Width Frame -->
-    <div class="relative w-full min-h-screen flex flex-col justify-between overflow-hidden">
+    <div class="relative w-full min-h-screen flex flex-col justify-between overflow-x-clip">
 
       <!-- ================= NAVIGATION BAR ================= -->
       <header class="w-full max-w-[1520px] mx-auto px-6 sm:px-12 lg:px-20 pt-5 pb-2 flex items-center justify-between z-30">
@@ -188,42 +188,52 @@ import Footer from '../components/Footer.astro';
 
             <!-- Descriptive Subtitle Paragraph -->
             <p class="text-[#8F99AC] text-base sm:text-lg lg:text-[18px] max-w-xl leading-[1.55] mt-4 font-normal">
-              Inspect live DNS, HTTP, TLS, and QUIC metadata with local process correlation and built-in threat alerts — a single native Go binary with no root CA or Npcap.
+              Inspect live DNS, HTTP, TLS, and QUIC metadata with local process correlation and built-in threat alerts, a single native Go binary with no root CA or Npcap.
             </p>
 
-            <!-- Instant Try Copy Box -->
-            <div class="w-full max-w-md mt-6 flex items-center justify-between gap-3 bg-[#242834] border border-[#373E50] rounded-xl px-4 py-2.5 shadow-lg">
-              <code class="font-mono text-xs sm:text-sm text-[#E6ECF7] truncate">
-                <span class="text-[#FF8C42] select-none mr-2">$</span>npx foxdpi -i capture
-              </code>
-              <button
-                id="hero-copy-cmd"
-                type="button"
-                class="shrink-0 text-xs font-bold text-[#8F99AC] hover:text-white bg-[#1C1F28] hover:bg-[#2E3444] border border-white/10 px-3 py-1 rounded-lg transition-colors duration-200"
-              >
-                Copy
-              </button>
-            </div>
+            <!-- Instant Try Copy Box + Dual Action Buttons (Matched Width) -->
+            <div class="mt-6 w-full sm:w-fit flex flex-col items-stretch gap-4">
+              <div class="flex items-center justify-between gap-3 bg-[#242834] border border-[#373E50] rounded-xl px-4 py-2.5 shadow-lg">
+                <code class="font-mono text-xs sm:text-sm text-[#E6ECF7] truncate">
+                  <span class="text-[#FF8C42] select-none mr-2">$</span>npx foxdpi -i capture
+                </code>
+                <button
+                  id="hero-copy-cmd"
+                  type="button"
+                  aria-label="Copy command"
+                  title="Copy command"
+                  class="shrink-0 inline-flex items-center justify-center w-8 h-8 text-[#8F99AC] hover:text-white bg-[#1C1F28] hover:bg-[#2E3444] border border-white/10 rounded-lg transition-colors duration-200"
+                >
+                  <svg class="w-4 h-4 copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                  </svg>
+                  <svg class="w-4 h-4 check-icon hidden text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 6 9 17l-5-5"></path>
+                  </svg>
+                </button>
+              </div>
 
-            <!-- Dual Action Buttons -->
-            <div class="flex flex-wrap items-center gap-4 mt-5">
-              <!-- Primary Action: Quick Start -->
-              <a
-                href="#install"
-                class="bg-[#E85435] hover:bg-[#FF6644] active:bg-[#D64426] text-white font-bold text-base px-8 py-3.5 rounded-xl shadow-md transition-all duration-200 hover:-translate-y-0.5"
-              >
-                Quick Start
-              </a>
+              <!-- Dual Action Buttons -->
+              <div class="flex flex-wrap sm:flex-nowrap items-center gap-4">
+                <!-- Primary Action: Quick Start -->
+                <a
+                  href="#install"
+                  class="flex-1 sm:flex-none text-center bg-[#E85435] hover:bg-[#FF6644] active:bg-[#D64426] text-white font-bold text-base px-8 py-3.5 rounded-xl shadow-md transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap"
+                >
+                  Quick Start
+                </a>
 
-              <!-- Secondary Action: GitHub -->
-              <a
-                href="https://github.com/prohv/fox-dpi"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="bg-[#242834] hover:bg-[#2C3242] border border-[#373E50] text-white font-semibold text-base px-8 py-3.5 rounded-xl transition-all duration-200 hover:-translate-y-0.5"
-              >
-                View on GitHub
-              </a>
+                <!-- Secondary Action: GitHub -->
+                <a
+                  href="https://github.com/prohv/fox-dpi"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex-1 sm:flex-none text-center bg-[#242834] hover:bg-[#2C3242] border border-[#373E50] text-white font-semibold text-base px-8 py-3.5 rounded-xl transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap"
+                >
+                  View on GitHub
+                </a>
+              </div>
             </div>
 
             <!-- Key Product Facts Row -->
@@ -231,7 +241,7 @@ import Footer from '../components/Footer.astro';
               
               <!-- Fact 1: Binary Size -->
               <div class="flex items-center gap-3.5">
-                <div class="w-10 h-10 rounded-full bg-[#272B38] border border-white/10 flex items-center justify-center text-xs font-mono font-bold text-[#FF8C42] shadow-inner">
+                <div class="w-12 h-12 rounded-full bg-[#272B38] border border-white/10 flex items-center justify-center text-sm font-mono font-bold text-[#FF8C42] shadow-inner">
                   Go
                 </div>
                 <div>
@@ -249,7 +259,7 @@ import Footer from '../components/Footer.astro';
 
               <!-- Fact 2: Platforms -->
               <div class="flex items-center gap-3.5">
-                <div class="w-10 h-10 rounded-full bg-[#272B38] border border-white/10 flex items-center justify-center text-sm text-cyan-300 shadow-inner">
+                <div class="w-12 h-12 rounded-full bg-[#272B38] border border-white/10 flex items-center justify-center text-lg text-cyan-300 shadow-inner">
                   ✦
                 </div>
                 <div>
@@ -267,7 +277,7 @@ import Footer from '../components/Footer.astro';
 
               <!-- Fact 3: License -->
               <div class="hidden sm:flex items-center gap-3.5">
-                <div class="w-10 h-10 rounded-full bg-[#272B38] border border-white/10 flex items-center justify-center text-[11px] font-mono font-bold text-emerald-300 shadow-inner">
+                <div class="w-12 h-12 rounded-full bg-[#272B38] border border-white/10 flex items-center justify-center text-xs font-mono font-bold text-emerald-300 shadow-inner">
                   MIT
                 </div>
                 <div>
@@ -287,8 +297,9 @@ import Footer from '../components/Footer.astro';
         </div>
       </section>
 
-      <!-- ================= SCROLL-LOCKED FEATURE SHOWCASE SECTION ================= -->
-      <section id="features" class="relative w-full h-screen min-h-[700px] flex flex-col justify-between py-8 lg:py-14 overflow-hidden select-none">
+      <!-- ================= STICKY SCROLL FEATURE SHOWCASE SECTION ================= -->
+      <div id="features" class="relative w-full h-[320vh]">
+        <section id="features-stage" class="sticky top-0 w-full h-screen min-h-[680px] flex flex-col justify-between py-8 lg:py-14 overflow-x-clip select-none">
         
         <!-- Top Horizontal Title Switcher Row -->
         <div class="w-full max-w-[1520px] mx-auto px-6 sm:px-12 flex items-center justify-center gap-12 sm:gap-20 select-none z-20">
@@ -328,7 +339,7 @@ import Footer from '../components/Footer.astro';
               No Drivers, <br /> No Root CA
             </h3>
             <p id="feat-left-desc" class="text-[#8F99AC] text-[15px] leading-relaxed max-w-xs mt-3.5 font-normal">
-              Captures natively via OS kernel raw sockets — Winsock2 on Windows, AF_PACKET on Linux, and BPF on macOS.
+              Captures natively via OS kernel raw sockets: Winsock2 on Windows, AF_PACKET on Linux, and BPF on macOS.
             </p>
             
             <div class="mt-8 sm:mt-12 flex flex-col items-start">
@@ -339,8 +350,10 @@ import Footer from '../components/Footer.astro';
                 href="#install"
                 class="text-sm font-bold text-[#E85435] hover:text-[#FF6644] transition-colors inline-flex items-center gap-1 group"
               >
-                Quick Start
-                <span class="inline-block transition-transform duration-200 group-hover:translate-x-0.5">→</span>
+                <span>Quick Start</span>
+                <svg class="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m9 18 6-6-6-6"></path>
+                </svg>
               </a>
             </div>
           </div>
@@ -348,11 +361,6 @@ import Footer from '../components/Footer.astro';
           <!-- CENTER COLUMN: 3D Feature Graphic Stage -->
           <div class="lg:col-span-4 flex items-center justify-center relative">
             <div class="relative w-72 h-72 sm:w-88 sm:h-88 lg:w-96 lg:h-96 flex items-center justify-center select-none">
-              
-              <!-- Floating 4-Point Golden Star -->
-              <div class="absolute -top-2 right-12 text-[#FFB649] text-2xl animate-pulse filter drop-shadow">
-                ✦
-              </div>
 
               <!-- Main Center 3D Graphic Container -->
               <div id="feat-center-img-wrap" class="relative transition-all duration-500 ease-out transform select-none pointer-events-none">
@@ -394,10 +402,10 @@ import Footer from '../components/Footer.astro';
                 
                 <!-- Protocol / Status Pills -->
                 <div class="flex flex-wrap items-center gap-1.5">
-                  <span class="font-mono text-[10px] font-bold px-2.5 py-1 rounded-full bg-cyan-400/10 text-cyan-300 border border-cyan-400/20">TLS</span>
-                  <span class="font-mono text-[10px] font-bold px-2.5 py-1 rounded-full bg-orange-300/10 text-orange-200 border border-orange-300/20">HTTP</span>
-                  <span class="font-mono text-[10px] font-bold px-2.5 py-1 rounded-full bg-violet-300/10 text-violet-200 border border-violet-300/20">DNS</span>
-                  <span class="font-mono text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-400/10 text-emerald-300 border border-emerald-400/20">QUIC</span>
+                  <span class="font-mono text-[10px] font-bold px-2.5 py-1 rounded-md bg-cyan-400/10 text-cyan-300 border border-cyan-400/20">TLS</span>
+                  <span class="font-mono text-[10px] font-bold px-2.5 py-1 rounded-md bg-orange-300/10 text-orange-200 border border-orange-300/20">HTTP</span>
+                  <span class="font-mono text-[10px] font-bold px-2.5 py-1 rounded-md bg-violet-300/10 text-violet-200 border border-violet-300/20">DNS</span>
+                  <span class="font-mono text-[10px] font-bold px-2.5 py-1 rounded-md bg-emerald-400/10 text-emerald-300 border border-emerald-400/20">QUIC</span>
                 </div>
               </div>
             </div>
@@ -429,7 +437,8 @@ import Footer from '../components/Footer.astro';
           ></button>
         </div>
 
-      </section>
+        </section>
+      </div>
 
       <!-- ================= 4-BLOCK BENTO FEATURE CARDS ================= -->
       <section class="w-full max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-20 py-14 lg:py-20">
@@ -447,9 +456,12 @@ import Footer from '../components/Footer.astro';
               </p>
               <a
                 href="#install"
-                class="mt-5 sm:mt-6 text-[13.5px] font-bold text-[#E85435] hover:text-[#FF6644] transition-colors inline-flex items-center gap-1"
+                class="mt-5 sm:mt-6 text-[13.5px] font-bold text-[#E85435] hover:text-[#FF6644] transition-colors inline-flex items-center gap-1 group"
               >
-                See Platforms →
+                <span>See Platforms</span>
+                <svg class="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m9 18 6-6-6-6"></path>
+                </svg>
               </a>
             </div>
 
@@ -475,9 +487,12 @@ import Footer from '../components/Footer.astro';
               </p>
               <a
                 href="#rules"
-                class="mt-5 sm:mt-6 text-[13.5px] font-bold text-[#E85435] hover:text-[#FF6644] transition-colors inline-flex items-center gap-1"
+                class="mt-5 sm:mt-6 text-[13.5px] font-bold text-[#E85435] hover:text-[#FF6644] transition-colors inline-flex items-center gap-1 group"
               >
-                Inspect Sample Event →
+                <span>Inspect Sample Event</span>
+                <svg class="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m9 18 6-6-6-6"></path>
+                </svg>
               </a>
             </div>
 
@@ -503,9 +518,12 @@ import Footer from '../components/Footer.astro';
               </p>
               <a
                 href="#rules"
-                class="mt-5 sm:mt-6 text-[13.5px] font-bold text-[#E85435] hover:text-[#FF6644] transition-colors inline-flex items-center gap-1"
+                class="mt-5 sm:mt-6 text-[13.5px] font-bold text-[#E85435] hover:text-[#FF6644] transition-colors inline-flex items-center gap-1 group"
               >
-                View Rule Schema →
+                <span>View Rule Schema</span>
+                <svg class="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m9 18 6-6-6-6"></path>
+                </svg>
               </a>
             </div>
 
@@ -531,9 +549,12 @@ import Footer from '../components/Footer.astro';
               </p>
               <a
                 href="#install"
-                class="mt-5 sm:mt-6 text-[13.5px] font-bold text-[#E85435] hover:text-[#FF6644] transition-colors inline-flex items-center gap-1"
+                class="mt-5 sm:mt-6 text-[13.5px] font-bold text-[#E85435] hover:text-[#FF6644] transition-colors inline-flex items-center gap-1 group"
               >
-                Explore Commands →
+                <span>Explore Commands</span>
+                <svg class="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m9 18 6-6-6-6"></path>
+                </svg>
               </a>
             </div>
 
@@ -566,11 +587,19 @@ import Footer from '../components/Footer.astro';
       <script>
         const heroCopyBtn = document.getElementById('hero-copy-cmd');
         if (heroCopyBtn) {
+          let heroCopyTimer: ReturnType<typeof setTimeout> | null = null;
           heroCopyBtn.addEventListener('click', async () => {
             try {
               await navigator.clipboard.writeText('npx foxdpi -i capture');
-              heroCopyBtn.textContent = 'Copied';
-              setTimeout(() => { heroCopyBtn.textContent = 'Copy'; }, 1400);
+              const copyIcon = heroCopyBtn.querySelector('.copy-icon');
+              const checkIcon = heroCopyBtn.querySelector('.check-icon');
+              copyIcon?.classList.add('hidden');
+              checkIcon?.classList.remove('hidden');
+              if (heroCopyTimer) clearTimeout(heroCopyTimer);
+              heroCopyTimer = setTimeout(() => {
+                copyIcon?.classList.remove('hidden');
+                checkIcon?.classList.add('hidden');
+              }, 1400);
             } catch {
               // Ignore clipboard errors in restricted contexts
             }
@@ -583,7 +612,7 @@ import Footer from '../components/Footer.astro';
             topActive: 'No Drivers',
             topNext: 'Passive L7',
             leftTitle: 'No Drivers, <br /> No Root CA',
-            leftDesc: 'Captures natively via OS kernel raw sockets — Winsock2 on Windows, AF_PACKET on Linux, and BPF on macOS.',
+            leftDesc: 'Captures natively via OS kernel raw sockets: Winsock2 on Windows, AF_PACKET on Linux, and BPF on macOS.',
             leftNote: 'No Npcap, WinPcap, Wireshark, or TLS interception',
             centerImg: '/assets/fox-dpi-logo.png',
             rightTitle: 'Six Native <br /> Static Targets',
@@ -611,7 +640,7 @@ import Footer from '../components/Footer.astro';
             leftNote: 'Duplicate Host & secret-leak protection included',
             centerImg: '/assets/fast-bolt.png',
             rightTitle: 'Custom Local <br /> YAML Rules',
-            rightDesc: 'Match on process, protocol, domain, minimum bytes, novelty, and cooldown — validated with -check-rules.',
+            rightDesc: 'Match on process, protocol, domain, minimum bytes, novelty, and cooldown, validated with -check-rules.',
             rightNote: '0 FP / 0 misses in 0.2.0 campaign',
           },
           {
@@ -619,7 +648,7 @@ import Footer from '../components/Footer.astro';
             topActive: 'Investigate',
             topNext: 'No Drivers',
             leftTitle: '30 FPS TUI + <br /> Headless JSONL',
-            leftDesc: 'Interactive Bubble Tea HUD with threat radar, flow inspector drawer, and sparklines — or -headless JSONL for CI.',
+            leftDesc: 'Interactive Bubble Tea HUD with threat radar, flow inspector drawer, and sparklines, or -headless JSONL for CI.',
             leftNote: 'Optional live -process socket attribution',
             centerImg: '/assets/fox-dpi-logo.png',
             rightTitle: 'History Search <br /> &amp; Observability',
@@ -628,10 +657,9 @@ import Footer from '../components/Footer.astro';
           },
         ];
 
-        let currentIndex = 0; // Starts from first feature
+        let currentIndex = -1;
         const totalSlides = featuresData.length;
-        let isTransitioning = false;
-        const COOLDOWN_MS = 550;
+        let slideSwapTimer: ReturnType<typeof setTimeout> | null = null;
 
         const activeTitleEl = document.getElementById('feat-active-title');
         const prevBtn = document.getElementById('feat-prev-btn');
@@ -648,12 +676,54 @@ import Footer from '../components/Footer.astro';
         const centerImgEl = document.getElementById('feat-center-img') as HTMLImageElement;
         const centerImgWrap = document.getElementById('feat-center-img-wrap');
         const dots = document.querySelectorAll('.feat-dot');
-        const featureSection = document.getElementById('features');
+        const featuresTrack = document.getElementById('features');
 
-        function updateFeatureSlide(index: number) {
-          if (index < 0 || index >= totalSlides) return;
-          currentIndex = index;
+        function applySlideContent(index: number) {
           const data = featuresData[index];
+          if (activeTitleEl) {
+            activeTitleEl.innerHTML = data.topActive;
+            activeTitleEl.style.opacity = '1';
+            activeTitleEl.style.transform = 'translateY(0)';
+          }
+          if (prevBtn) prevBtn.textContent = data.topPrev;
+          if (nextBtn) nextBtn.textContent = data.topNext;
+
+          if (leftTitleEl) leftTitleEl.innerHTML = data.leftTitle;
+          if (leftDescEl) leftDescEl.textContent = data.leftDesc;
+          if (leftNoteEl) leftNoteEl.textContent = data.leftNote;
+
+          if (rightTitleEl) rightTitleEl.innerHTML = data.rightTitle;
+          if (rightDescEl) rightDescEl.textContent = data.rightDesc;
+          if (rightNoteEl) rightNoteEl.textContent = data.rightNote;
+
+          if (centerImgEl) centerImgEl.src = data.centerImg;
+          if (centerImgWrap) {
+            centerImgWrap.style.opacity = '1';
+            centerImgWrap.style.transform = 'scale(1)';
+          }
+
+          dots.forEach((dot, dotIdx) => {
+            if (dotIdx === index) {
+              dot.className = 'feat-dot w-8 h-1 rounded-full bg-[#E85435] transition-all duration-300';
+            } else {
+              dot.className = 'feat-dot w-6 h-1 rounded-full bg-white/20 hover:bg-white/40 transition-all duration-300';
+            }
+          });
+        }
+
+        function updateFeatureSlide(index: number, instant = false) {
+          if (index < 0 || index >= totalSlides || index === currentIndex) return;
+          currentIndex = index;
+
+          if (slideSwapTimer) {
+            clearTimeout(slideSwapTimer);
+            slideSwapTimer = null;
+          }
+
+          if (instant) {
+            applySlideContent(index);
+            return;
+          }
 
           if (activeTitleEl) {
             activeTitleEl.style.opacity = '0';
@@ -664,140 +734,64 @@ import Footer from '../components/Footer.astro';
             centerImgWrap.style.transform = 'scale(0.92)';
           }
 
-          setTimeout(() => {
-            if (activeTitleEl) {
-              activeTitleEl.innerHTML = data.topActive;
-              activeTitleEl.style.opacity = '1';
-              activeTitleEl.style.transform = 'translateY(0)';
-            }
-            if (prevBtn) prevBtn.textContent = data.topPrev;
-            if (nextBtn) nextBtn.textContent = data.topNext;
-
-            if (leftTitleEl) leftTitleEl.innerHTML = data.leftTitle;
-            if (leftDescEl) leftDescEl.textContent = data.leftDesc;
-            if (leftNoteEl) leftNoteEl.textContent = data.leftNote;
-
-            if (rightTitleEl) rightTitleEl.innerHTML = data.rightTitle;
-            if (rightDescEl) rightDescEl.textContent = data.rightDesc;
-            if (rightNoteEl) rightNoteEl.textContent = data.rightNote;
-
-            if (centerImgEl) centerImgEl.src = data.centerImg;
-            if (centerImgWrap) {
-              centerImgWrap.style.opacity = '1';
-              centerImgWrap.style.transform = 'scale(1)';
-            }
-
-            // Update pagination dots
-            dots.forEach((dot, dotIdx) => {
-              if (dotIdx === index) {
-                dot.className = 'feat-dot w-8 h-1 rounded-full bg-[#E85435] transition-all duration-300';
-              } else {
-                dot.className = 'feat-dot w-6 h-1 rounded-full bg-white/20 hover:bg-white/40 transition-all duration-300';
-              }
-            });
-          }, 180);
+          slideSwapTimer = setTimeout(() => {
+            applySlideContent(index);
+            slideSwapTimer = null;
+          }, 160);
         }
 
-        // Initialize first slide
-        updateFeatureSlide(0);
+        function scrollToSlide(index: number) {
+          if (!featuresTrack) return;
+          const scrollable = Math.max(1, featuresTrack.offsetHeight - window.innerHeight);
+          const ratio = index === 0 ? 0 : index === totalSlides - 1 ? 1 : (index + 0.5) / totalSlides;
+          const targetY = featuresTrack.offsetTop + ratio * scrollable;
+          window.scrollTo({ top: targetY, behavior: 'smooth' });
+        }
+
+        // Sync active slide smoothly with native sticky scroll position
+        let scrollTicking = false;
+        function syncSlideWithScroll() {
+          if (!featuresTrack) return;
+          const rect = featuresTrack.getBoundingClientRect();
+          const scrollable = Math.max(1, rect.height - window.innerHeight);
+          const progress = Math.max(0, Math.min(1, -rect.top / scrollable));
+          const targetIndex = Math.min(totalSlides - 1, Math.floor(progress * totalSlides));
+          updateFeatureSlide(targetIndex);
+        }
+
+        updateFeatureSlide(0, true);
+        syncSlideWithScroll();
+
+        window.addEventListener('scroll', () => {
+          if (scrollTicking) return;
+          scrollTicking = true;
+          requestAnimationFrame(() => {
+            syncSlideWithScroll();
+            scrollTicking = false;
+          });
+        }, { passive: true });
+        window.addEventListener('resize', syncSlideWithScroll, { passive: true });
 
         // Click listeners on Prev / Next titles
         if (prevBtn) {
           prevBtn.addEventListener('click', () => {
             const nextIdx = (currentIndex - 1 + totalSlides) % totalSlides;
-            updateFeatureSlide(nextIdx);
+            scrollToSlide(nextIdx);
           });
         }
         if (nextBtn) {
           nextBtn.addEventListener('click', () => {
             const nextIdx = (currentIndex + 1) % totalSlides;
-            updateFeatureSlide(nextIdx);
+            scrollToSlide(nextIdx);
           });
         }
 
         // Click listeners on dots
         dots.forEach((dot, idx) => {
           dot.addEventListener('click', () => {
-            updateFeatureSlide(idx);
+            scrollToSlide(idx);
           });
         });
-
-        // ================= WHEEL SCROLL LOCK CONTROLLER =================
-        function handleWheelLock(e: WheelEvent) {
-          if (!featureSection) return;
-          const rect = featureSection.getBoundingClientRect();
-
-          // Check if the features section is currently taking up the viewport
-          const isInSectionView = rect.top <= 60 && rect.bottom >= window.innerHeight - 60;
-
-          if (!isInSectionView) return;
-
-          const isScrollingDown = e.deltaY > 0;
-          const isScrollingUp = e.deltaY < 0;
-
-          // If scrolling down and NOT at last slide: Lock scroll and advance
-          if (isScrollingDown && currentIndex < totalSlides - 1) {
-            e.preventDefault();
-            if (!isTransitioning) {
-              isTransitioning = true;
-              updateFeatureSlide(currentIndex + 1);
-              setTimeout(() => {
-                isTransitioning = false;
-              }, COOLDOWN_MS);
-            }
-          }
-          // If scrolling up and NOT at first slide: Lock scroll and retreat
-          else if (isScrollingUp && currentIndex > 0) {
-            e.preventDefault();
-            if (!isTransitioning) {
-              isTransitioning = true;
-              updateFeatureSlide(currentIndex - 1);
-              setTimeout(() => {
-                isTransitioning = false;
-              }, COOLDOWN_MS);
-            }
-          }
-          // If on last slide and scrolling down -> Page naturally scrolls to next section!
-          // If on first slide and scrolling up -> Page naturally scrolls to hero section!
-        }
-
-        window.addEventListener('wheel', handleWheelLock, { passive: false });
-
-        // Touch event handling for mobile devices
-        let touchStartY = 0;
-        window.addEventListener('touchstart', (e) => {
-          touchStartY = e.touches[0].clientY;
-        }, { passive: true });
-
-        window.addEventListener('touchmove', (e) => {
-          if (!featureSection) return;
-          const rect = featureSection.getBoundingClientRect();
-          const isInSectionView = rect.top <= 60 && rect.bottom >= window.innerHeight - 60;
-          if (!isInSectionView) return;
-
-          const touchCurrentY = e.touches[0].clientY;
-          const deltaY = touchStartY - touchCurrentY;
-
-          if (Math.abs(deltaY) > 40) {
-            if (deltaY > 0 && currentIndex < totalSlides - 1) {
-              e.preventDefault();
-              if (!isTransitioning) {
-                isTransitioning = true;
-                updateFeatureSlide(currentIndex + 1);
-                touchStartY = touchCurrentY;
-                setTimeout(() => { isTransitioning = false; }, COOLDOWN_MS);
-              }
-            } else if (deltaY < 0 && currentIndex > 0) {
-              e.preventDefault();
-              if (!isTransitioning) {
-                isTransitioning = true;
-                updateFeatureSlide(currentIndex - 1);
-                touchStartY = touchCurrentY;
-                setTimeout(() => { isTransitioning = false; }, COOLDOWN_MS);
-              }
-            }
-          }
-        }, { passive: false });
 
         // ================= LIGHTWEIGHT PETTING EASTER EGG =================
         // Rubbing the cursor back and forth over the mascot tickles it and triggers the blush!
