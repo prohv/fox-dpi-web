@@ -1,0 +1,196 @@
+---
+const tabs = [
+  {
+    id: 'rules',
+    label: 'rules.yaml',
+    badge: 'YAML',
+    badgeClass: 'text-[#FFB649] bg-[#FFB649]/10 border-[#FFB649]/20',
+    code: `version: 1
+rules:
+  - id: EDITOR_UPLOAD
+    severity: WARN
+    description: Review unusual editor traffic
+    process: editor.exe
+    protocol: TLS
+    domain: example.org
+    min_bytes: 1048576
+    novel: true
+    cooldown: 5m`,
+  },
+  {
+    id: 'flows',
+    label: 'flows.jsonl',
+    badge: 'TLS',
+    badgeClass: 'text-cyan-300 bg-cyan-400/10 border-cyan-400/20',
+    code: `{
+  "timestamp": "2026-10-20T12:00:00.123456789Z",
+  "src_ip": "192.168.1.50",
+  "dst_ip": "140.82.121.4",
+  "src_port": 54000,
+  "dst_port": 443,
+  "protocol": "TCP",
+  "l7_protocol": "TLS",
+  "host": "api.github.com",
+  "packets": 18,
+  "bytes": 4820,
+  "duration_ms": 142,
+  "handshake_ms": 28,
+  "details": { "sni": "api.github.com", "version": "TLS 1.2/1.3" }
+}`,
+  },
+  {
+    id: 'alerts',
+    label: 'alerts.jsonl',
+    badge: 'HIGH',
+    badgeClass: 'text-rose-300 bg-rose-400/10 border-rose-400/20',
+    code: `{
+  "timestamp": "2026-10-20T12:00:01.987654321Z",
+  "rule": "SUSPICIOUS_HIGH_PORT_TLS",
+  "severity": "HIGH",
+  "src_ip": "192.168.1.100",
+  "dst_ip": "185.220.101.5",
+  "src_port": 49200,
+  "dst_port": 4444,
+  "protocol": "TCP",
+  "message": "Encrypted TLS traffic detected on non-standard port 4444",
+  "details": { "sni": "none", "version": "TLS 1.2/1.3" }
+}`,
+  },
+];
+---
+
+<section id="rules" class="w-full max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-20 py-14 lg:py-20">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+    <!-- Left Summary -->
+    <div class="lg:col-span-5 flex flex-col items-start">
+      <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#FFB649] mb-3">
+        <span>✦</span>
+        <span>Rules &amp; Telemetry</span>
+      </div>
+      <h2 class="text-3xl sm:text-4xl lg:text-[42px] font-black text-white tracking-[-0.03em] leading-[1.08]">
+        Structured output, <br class="hidden sm:inline" />
+        custom local rules
+      </h2>
+      <p class="text-[#8F99AC] text-sm sm:text-base leading-relaxed mt-4 max-w-md">
+        Stream typed JSONL flows and alerts straight into your pipeline, or write YAML rules scoped by process, protocol, domain, bytes, and novelty.
+      </p>
+
+      <ul class="mt-6 space-y-3 text-sm text-[#A9B2C3]">
+        <li class="flex items-start gap-3">
+          <span class="mt-1.5 w-2 h-2 rounded-full bg-cyan-400 shrink-0"></span>
+          <span><strong class="text-white font-semibold">TLS &amp; QUIC metadata</strong> — SNI, record version, and optional <code class="font-mono text-xs text-cyan-300">-fingerprints</code> JA4.</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="mt-1.5 w-2 h-2 rounded-full bg-orange-300 shrink-0"></span>
+          <span><strong class="text-white font-semibold">Secret-safe HTTP</strong> — query strings automatically exported as <code class="font-mono text-xs text-orange-200">?[redacted]</code>.</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="mt-1.5 w-2 h-2 rounded-full bg-violet-300 shrink-0"></span>
+          <span><strong class="text-white font-semibold">DNS &amp; history</strong> — entropy scoring plus read-only <code class="font-mono text-xs text-violet-200">-history</code> search across <code class="font-mono text-xs text-violet-200">.gz</code> logs.</span>
+        </li>
+      </ul>
+
+      <div class="mt-7 flex flex-wrap items-center gap-2">
+        <span class="font-mono text-[11px] font-medium text-cyan-300 bg-cyan-400/10 border border-cyan-400/20 px-3 py-1 rounded-full">TLS / QUIC</span>
+        <span class="font-mono text-[11px] font-medium text-orange-200 bg-orange-300/10 border border-orange-300/20 px-3 py-1 rounded-full">HTTP/1.1</span>
+        <span class="font-mono text-[11px] font-medium text-violet-200 bg-violet-300/10 border border-violet-300/20 px-3 py-1 rounded-full">DNS</span>
+        <span class="font-mono text-[11px] font-medium text-emerald-300 bg-emerald-400/10 border border-emerald-400/20 px-3 py-1 rounded-full">Metrics</span>
+        <span class="font-mono text-[11px] font-medium text-rose-300 bg-rose-400/10 border border-rose-400/20 px-3 py-1 rounded-full">Alerts</span>
+      </div>
+    </div>
+
+    <!-- Right Interactive Code Card -->
+    <div class="lg:col-span-7 bg-[#242834] border border-white/5 rounded-[26px] shadow-xl overflow-hidden">
+      <!-- Tab Bar -->
+      <div class="flex items-center justify-between gap-2 px-4 sm:px-6 py-3.5 border-b border-white/5 bg-[#202430]">
+        <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar">
+          {tabs.map((tab, idx) => (
+            <button
+              type="button"
+              data-code-tab={tab.id}
+              class:list={[
+                'code-tab-btn px-3 py-1.5 rounded-lg font-mono text-xs font-semibold transition-all duration-200 whitespace-nowrap border',
+                idx === 0
+                  ? 'bg-[#2E3444] text-white border-white/10'
+                  : 'bg-transparent text-[#8F99AC] border-transparent hover:text-white hover:bg-white/5',
+              ]}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        <button
+          id="code-preview-copy"
+          type="button"
+          class="shrink-0 inline-flex items-center gap-1.5 text-xs font-bold text-[#8F99AC] hover:text-white bg-[#1C1F28] border border-white/5 hover:border-white/15 px-3 py-1.5 rounded-lg transition-colors duration-200"
+        >
+          <span>Copy</span>
+        </button>
+      </div>
+
+      <!-- Code Panels -->
+      <div class="relative p-5 sm:p-7 overflow-x-auto">
+        {tabs.map((tab, idx) => (
+          <div data-code-panel={tab.id} class:list={[idx === 0 ? 'block' : 'hidden']}>
+            <div class="flex items-center justify-between mb-3">
+              <span class={`font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${tab.badgeClass}`}>
+                {tab.badge}
+              </span>
+              <span class="font-mono text-[11px] text-[#6D778B]">
+                sample output
+              </span>
+            </div>
+            <pre class="font-mono text-[12px] sm:text-[13px] leading-[1.65] text-[#D7DFEE] whitespace-pre overflow-x-auto"><code>{tab.code}</code></pre>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const tabBtns = document.querySelectorAll<HTMLButtonElement>('.code-tab-btn');
+  const panels = document.querySelectorAll<HTMLElement>('[data-code-panel]');
+  const copyBtn = document.getElementById('code-preview-copy');
+  let activeTabId = 'rules';
+
+  const activeCls = ['bg-[#2E3444]', 'text-white', 'border-white/10'];
+  const inactiveCls = ['bg-transparent', 'text-[#8F99AC]', 'border-transparent', 'hover:text-white', 'hover:bg-white/5'];
+
+  tabBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.codeTab;
+      if (!target) return;
+      activeTabId = target;
+
+      tabBtns.forEach((b) => {
+        const isActive = b.dataset.codeTab === target;
+        b.classList.remove(...(isActive ? inactiveCls : activeCls));
+        b.classList.add(...(isActive ? activeCls : inactiveCls));
+      });
+
+      panels.forEach((p) => {
+        p.classList.toggle('hidden', p.dataset.codePanel !== target);
+        p.classList.toggle('block', p.dataset.codePanel === target);
+      });
+    });
+  });
+
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+      const activePanel = document.querySelector<HTMLElement>(`[data-code-panel="${activeTabId}"] code`);
+      if (!activePanel) return;
+      try {
+        await navigator.clipboard.writeText(activePanel.textContent || '');
+        const label = copyBtn.querySelector('span');
+        if (label) {
+          label.textContent = 'Copied';
+          setTimeout(() => { label.textContent = 'Copy'; }, 1400);
+        }
+      } catch {
+        // Ignore clipboard errors in restricted contexts
+      }
+    });
+  }
+</script>
