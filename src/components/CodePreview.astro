@@ -138,10 +138,10 @@ rules:
       </div>
 
       <!-- Code Panels -->
-      <div class="relative p-5 sm:p-7 overflow-x-auto">
+      <div class="relative p-5 sm:p-7 h-[388px] sm:h-[420px]">
         {tabs.map((tab, idx) => (
-          <div data-code-panel={tab.id} class:list={[idx === 0 ? 'block' : 'hidden']}>
-            <div class="flex items-center justify-between mb-3">
+          <div data-code-panel={tab.id} class:list={[idx === 0 ? 'flex' : 'hidden', 'h-full flex-col']}>
+            <div class="flex items-center justify-between mb-3 shrink-0">
               <span class={`font-mono text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md border ${tab.badgeClass}`}>
                 {tab.badge}
               </span>
@@ -149,7 +149,7 @@ rules:
                 sample output
               </span>
             </div>
-            <pre class="font-mono text-[12px] sm:text-[13px] leading-[1.65] text-[#D7DFEE] whitespace-pre overflow-x-auto"><code>{tab.code}</code></pre>
+            <pre class="flex-1 font-mono text-[12px] sm:text-[13px] leading-[1.65] text-[#D7DFEE] whitespace-pre overflow-auto"><code>{tab.code}</code></pre>
           </div>
         ))}
       </div>
@@ -179,8 +179,9 @@ rules:
       });
 
       panels.forEach((p) => {
-        p.classList.toggle('hidden', p.dataset.codePanel !== target);
-        p.classList.toggle('block', p.dataset.codePanel === target);
+        const isActive = p.dataset.codePanel === target;
+        p.classList.toggle('hidden', !isActive);
+        p.classList.toggle('flex', isActive);
       });
     });
   });
